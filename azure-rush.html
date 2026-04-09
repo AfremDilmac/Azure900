@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Azure Rush v4 — AZ-900 Exam Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Space+Mono:wght@400;700&family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --az:#0078D4;--ab:#1a9fff;--cy:#00d4ff;--pu:#7c3aed;
+  --gn:#10b981;--rd:#ef4444;--am:#f59e0b;
+  --bg:#03070f;--bg2:#06111e;--tx:#e2e8f0;--dm:#475569;--bd:rgba(0,212,255,.14);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Exo 2',sans-serif}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,120,212,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,120,212,.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;animation:gd 28s linear infinite}
+@keyframes gd{to{background-position:48px 48px}}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none}
+.o1{width:500px;height:500px;background:var(--az);top:-200px;left:-200px;opacity:.09}
+.o2{width:380px;height:380px;background:var(--pu);bottom:-120px;right:-120px;opacity:.09}
+.lang-btn{position:fixed;top:12px;right:12px;z-index:200;background:rgba(0,120,212,.15);border:1px solid var(--bd);border-radius:20px;padding:5px 14px;cursor:pointer;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--cy);letter-spacing:1px;transition:all .2s}
+.lang-btn:hover{background:rgba(0,120,212,.3);border-color:var(--cy)}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;transition:opacity .3s,transform .3s;overflow-y:auto}
+.scr.off{opacity:0;pointer-events:none;transform:scale(.97)}
+.btn{font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:1.5px;padding:10px 26px;border-radius:8px;border:none;cursor:pointer;text-transform:uppercase;transition:all .18s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}
+.btn-p{background:linear-gradient(135deg,var(--az),#0050a0);color:#fff;box-shadow:0 0 25px rgba(0,120,212,.4)}
+.btn-p:hover{box-shadow:0 0 45px rgba(0,212,255,.45)}
+.btn-g{background:rgba(0,120,212,.1);border:1px solid rgba(0,120,212,.28);color:var(--ab)}
+.btn-g:hover{background:rgba(0,120,212,.2);border-color:var(--cy)}
+.btn-sm{padding:7px 16px;font-size:.78rem}
+.pill{background:rgba(0,120,212,.1);border:1px solid rgba(0,120,212,.2);border-radius:12px;padding:4px 10px;font-family:'Space Mono',monospace;font-size:.62rem;display:inline-flex;align-items:center;gap:4px}
+.pv{font-weight:700;color:var(--cy)}
+
+/* TITLE */
+#s-title{gap:12px;text-align:center}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--az),var(--cy));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 40px rgba(0,212,255,.4);animation:fl 3s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.logo-txt{font-family:'Rajdhani',sans-serif;font-size:clamp(1.8rem,5vw,2.5rem);font-weight:700;letter-spacing:5px;background:linear-gradient(90deg,var(--ab),var(--cy));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tagline{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--dm);letter-spacing:3px;text-transform:uppercase}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:480px;width:100%}
+.mc{background:rgba(0,120,212,.06);border:1px solid rgba(0,120,212,.18);border-radius:12px;padding:14px 12px;cursor:pointer;text-align:left;transition:all .2s;position:relative;overflow:hidden}
+.mc::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(0,212,255,.07),transparent 65%);opacity:0;transition:.2s}
+.mc:hover::before{opacity:1}
+.mc:hover{border-color:var(--cy);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,212,255,.12)}
+.mc-ico{font-size:1.6rem;margin-bottom:6px}
+.mc-name{font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:1px;margin-bottom:3px}
+.mc-desc{font-size:.68rem;color:#94a3b8;line-height:1.4}
+.mc-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:1px;padding:2px 7px;border-radius:10px;margin-top:5px;text-transform:uppercase}
+.be{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.28)}
+.bp{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.28)}
+.br{background:rgba(245,158,11,.12);color:#fde68a;border:1px solid rgba(245,158,11,.28)}
+.bs{background:rgba(139,92,246,.12);color:#c4b5fd;border:1px solid rgba(139,92,246,.28)}
+
+/* DOMAIN */
+#s-domain{gap:10px;text-align:center;max-width:440px;margin:0 auto}
+.scr-ttl{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:3px;color:var(--cy)}
+.dom-list{display:flex;flex-direction:column;gap:7px;width:100%}
+.dom-item{background:rgba(0,120,212,.06);border:1px solid rgba(0,120,212,.18);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:all .18s}
+.dom-item:hover{border-color:var(--cy);background:rgba(0,120,212,.14);transform:translateX(3px)}
+.di-ico{font-size:1.3rem;flex-shrink:0}
+.di-nm{font-weight:700;font-size:.88rem}
+.di-cnt{font-family:'Space Mono',monospace;font-size:.54rem;color:var(--dm);margin-top:1px}
+
+/* GAME */
+#s-game{justify-content:flex-start;padding:0;overflow:hidden}
+.gw{width:100%;height:100%;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+.hud{padding:8px 12px 6px;flex-shrink:0;background:linear-gradient(to bottom,rgba(3,7,15,.98),transparent);display:flex;align-items:center;gap:7px}
+.hud-l{display:flex;flex-direction:column;gap:3px;flex:1}
+.hud-r{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.q-cnt{font-family:'Space Mono',monospace;font-size:.56rem;color:var(--dm);letter-spacing:1.5px}
+.prog-t{height:4px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--az),var(--cy));border-radius:3px;transition:width .4s ease;box-shadow:0 0 6px var(--cy)}
+.stat-row{display:flex;gap:5px;margin-top:2px}
+.tmr{position:relative;width:40px;height:40px;flex-shrink:0}
+.tmr svg{transform:rotate(-90deg)}
+.tc-bg{fill:none;stroke:rgba(255,255,255,.05);stroke-width:3}
+.tc-ar{fill:none;stroke:var(--cy);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+.tmr-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;color:var(--cy)}
+.dtag{padding:4px 12px;flex-shrink:0;text-align:center;font-family:'Space Mono',monospace;font-size:.5rem;color:var(--dm);letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--bd)}
+.dtag span{color:var(--ab)}
+.qa{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.qa::-webkit-scrollbar{width:3px}.qa::-webkit-scrollbar-thumb{background:var(--az);border-radius:2px}
+.qnum{font-family:'Space Mono',monospace;font-size:.54rem;color:var(--dm);letter-spacing:2px;text-transform:uppercase}
+.qtxt{font-size:clamp(.85rem,2.4vw,.98rem);line-height:1.65;color:#e2e8f0;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{background:rgba(0,120,212,.06);border:1px solid rgba(0,120,212,.2);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font-family:'Exo 2',sans-serif;font-size:.86rem;line-height:1.4;transition:all .18s;display:flex;align-items:flex-start;gap:8px;color:var(--tx)}
+.opt:hover:not(:disabled){background:rgba(0,120,212,.18);border-color:var(--cy);transform:translateX(2px)}
+.opt:disabled{cursor:not-allowed}
+.ol{font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;color:var(--dm);flex-shrink:0;margin-top:1px;min-width:13px}
+.opt.correct{background:rgba(16,185,129,.14)!important;border-color:var(--gn)!important;color:#6ee7b7!important}
+.opt.correct .ol{color:var(--gn)}
+.opt.wrong{background:rgba(239,68,68,.11)!important;border-color:var(--rd)!important;color:#fca5a5!important}
+.opt.wrong .ol{color:var(--rd)}
+.opt.reveal{background:rgba(16,185,129,.07)!important;border-color:rgba(16,185,129,.3)!important}
+.expl{background:rgba(0,120,212,.05);border-left:3px solid var(--az);border-radius:0 8px 8px 0;padding:10px 12px;font-size:.76rem;line-height:1.6;color:#94a3b8;opacity:0;transition:opacity .3s}
+.expl.show{opacity:1}
+.expl strong{color:var(--cy);display:block;margin-bottom:2px;font-size:.8rem}
+.bbar{padding:8px 12px 10px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:7px;background:linear-gradient(to top,rgba(3,7,15,.98),transparent);border-top:1px solid var(--bd)}
+.sc-disp{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--dm)}
+.sc-val{font-size:.95rem;font-weight:700;color:var(--cy);display:block}
+
+/* FEEDBACK */
+.fb-f{position:fixed;inset:0;pointer-events:none;z-index:200;display:flex;align-items:center;justify-content:center}
+.fb-t{font-family:'Rajdhani',sans-serif;font-size:2.6rem;font-weight:800;letter-spacing:4px;opacity:0;text-shadow:0 0 30px currentColor}
+@keyframes fbp{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:scale(1.1)}55%{opacity:1}100%{opacity:0;transform:translateY(-50px) scale(.9)}}
+.fb-t.ok{color:var(--gn);animation:fbp .8s ease forwards}
+.fb-t.no{color:var(--rd);animation:fbp .8s ease forwards}
+.fb-t.tm{color:var(--am);animation:fbp .8s ease forwards}
+
+/* RUSH — clean 4-zone grid, NO buttons in card */
+#s-rush{justify-content:flex-start;padding:0;overflow:hidden}
+.rush-wrap{width:100%;height:100%;position:relative;display:grid;grid-template-areas:"top top top""left card right""bot bot bot";grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:1fr 1.35fr 1fr;gap:7px;padding:56px 7px 12px}
+.r-hud{position:absolute;top:0;left:0;right:0;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(3,7,15,.97),transparent);z-index:10}
+.rh-l,.rh-r{display:flex;gap:7px;align-items:center}
+.zone{border-radius:12px;padding:8px;cursor:pointer;text-align:center;border:1px solid rgba(0,120,212,.2);background:rgba(0,120,212,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:all .18s;user-select:none;position:relative;overflow:hidden}
+.zone::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(0,212,255,.05),transparent 65%);opacity:0;transition:.15s}
+.zone:hover::before{opacity:1}
+.zone:hover{border-color:var(--cy);background:rgba(0,120,212,.18);box-shadow:0 0 18px rgba(0,212,255,.15)}
+.zone.zc{background:rgba(9,20,40,.95);border:1px solid rgba(0,212,255,.3);border-radius:14px;cursor:default;pointer-events:none;grid-area:card;box-shadow:0 0 40px rgba(0,120,212,.12),inset 0 0 20px rgba(0,120,212,.03)}
+.zone.zc::before{display:none}
+.zone.zc:hover{border-color:rgba(0,212,255,.3);background:rgba(9,20,40,.95);box-shadow:0 0 40px rgba(0,120,212,.12)}
+[data-zone="0"]{grid-area:top}[data-zone="1"]{grid-area:left}[data-zone="2"]{grid-area:right}[data-zone="3"]{grid-area:bot}
+.z-key{font-family:'Space Mono',monospace;font-size:.54rem;color:var(--dm);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:1px 6px;margin-bottom:2px}
+.z-txt{font-size:clamp(.62rem,1.7vw,.78rem);line-height:1.35;color:var(--tx);font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.zone.zt-c{background:rgba(16,185,129,.18)!important;border-color:var(--gn)!important;box-shadow:0 0 20px rgba(16,185,129,.28)!important}
+.zone.zt-w{background:rgba(239,68,68,.14)!important;border-color:var(--rd)!important}
+.zone.zt-rv{background:rgba(16,185,129,.09)!important;border-color:rgba(16,185,129,.3)!important}
+.rush-q{font-size:clamp(.73rem,1.9vw,.87rem);color:#e2e8f0;line-height:1.52;min-height:3em;padding:4px}
+.r-combo{position:absolute;top:56px;left:50%;transform:translateX(-50%);font-family:'Rajdhani',sans-serif;font-size:.86rem;font-weight:700;color:var(--am);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:20px;padding:3px 14px;opacity:0;transition:opacity .2s;z-index:10;white-space:nowrap}
+.r-combo.show{opacity:1}
+.r-prog-wrap{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.04)}
+.r-prog{height:100%;background:linear-gradient(90deg,var(--az),var(--cy));transition:width .3s;box-shadow:0 0 5px var(--cy)}
+
+/* RESULT */
+#s-result{gap:10px;text-align:center;max-width:500px;margin:0 auto}
+.r-ring{width:108px;height:108px;margin:0 auto;position:relative}
+.r-ring svg{transform:rotate(-90deg)}
+.rg-bg{fill:none;stroke:rgba(255,255,255,.05);stroke-width:8}
+.rg-f{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.rg-sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rg-pct{font-family:'Rajdhani',sans-serif;font-size:1.7rem;font-weight:700}
+.rg-lbl{font-family:'Space Mono',monospace;font-size:.46rem;color:var(--dm);letter-spacing:1px}
+.r-verdict{font-family:'Rajdhani',sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:3px}
+.r-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.rs{background:rgba(0,120,212,.07);border:1px solid var(--bd);border-radius:10px;padding:8px 6px}
+.rs-v{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--cy)}
+.rs-l{font-family:'Space Mono',monospace;font-size:.48rem;color:var(--dm);letter-spacing:1px;margin-top:1px}
+.wl{width:100%;max-height:165px;overflow-y:auto;background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.14);border-radius:10px;padding:10px 12px;text-align:left}
+.wl::-webkit-scrollbar{width:3px}.wl::-webkit-scrollbar-thumb{background:var(--rd);border-radius:2px}
+.wl h4{font-family:'Space Mono',monospace;font-size:.52rem;color:#f87171;letter-spacing:2px;margin-bottom:7px}
+.wi{font-size:.72rem;color:#94a3b8;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.4}
+.wi:last-child{border:none}
+.wi strong{color:#e2e8f0;display:block;margin-bottom:1px;font-size:.78rem}
+.wi .corr-ans{color:var(--gn);font-size:.66rem}
+.res-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+/* STUDY */
+#s-study{justify-content:flex-start;padding:0;overflow:hidden;max-width:100%}
+.study-wrap{width:100%;height:100%;display:flex;flex-direction:column;max-width:720px;margin:0 auto}
+.study-hdr{padding:9px 14px 7px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(3,7,15,.98),transparent)}
+.study-hdr h2{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:2px;color:var(--cy)}
+.study-tabs{display:flex;gap:1px;background:rgba(0,120,212,.08);border-bottom:1px solid var(--bd);flex-shrink:0}
+.stab{flex:1;padding:9px 4px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--dm);cursor:pointer;text-align:center;transition:all .2s;border-bottom:2px solid transparent}
+.stab:hover{color:var(--ab);background:rgba(0,120,212,.05)}
+.stab.active{color:var(--cy);border-bottom-color:var(--cy);background:rgba(0,212,255,.04)}
+.study-pane{flex:1;overflow-y:auto;min-height:0;padding:12px 14px}
+.study-pane::-webkit-scrollbar{width:3px}.study-pane::-webkit-scrollbar-thumb{background:var(--az);border-radius:2px}
+.pane{display:none}.pane.active{display:block}
+
+/* Topics */
+.topic-acc{display:flex;flex-direction:column;gap:7px}
+.tacc-item{background:rgba(0,120,212,.05);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.tacc-hdr{padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .2s}
+.tacc-hdr:hover{background:rgba(0,120,212,.1)}
+.tacc-ico{font-size:1.3rem;flex-shrink:0}
+.tacc-ttl{font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:700;flex:1}
+.tacc-arr{font-size:.7rem;color:var(--dm);transition:transform .25s}
+.tacc-item.open .tacc-arr{transform:rotate(90deg)}
+.tacc-body{display:none;padding:0 14px 14px;font-size:.8rem;line-height:1.6}
+.tacc-item.open .tacc-body{display:block}
+.tp-body h4{font-family:'Rajdhani',sans-serif;font-size:.92rem;font-weight:700;letter-spacing:1px;color:var(--cy);margin:12px 0 7px;border-bottom:1px solid rgba(0,212,255,.12);padding-bottom:4px}
+.tp-intro{color:#94a3b8;margin-bottom:6px;font-size:.8rem;line-height:1.55}
+.tp-table{width:100%;border-collapse:collapse;font-size:.74rem}
+.tp-table th{background:rgba(0,120,212,.1);color:var(--cy);font-family:'Rajdhani',sans-serif;font-size:.76rem;letter-spacing:.5px;padding:6px 8px;text-align:left;border-bottom:1px solid var(--bd)}
+.tp-table td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.04);color:#cbd5e1;vertical-align:top}
+.tp-table tr:last-child td{border:none}
+.tag{display:inline-block;padding:1px 7px;border-radius:8px;font-size:.65rem;font-weight:700;font-family:'Space Mono',monospace}
+.tag-red{background:rgba(239,68,68,.15);color:#fca5a5}
+.tag-amber{background:rgba(245,158,11,.15);color:#fde68a}
+.tag-green{background:rgba(16,185,129,.15);color:#6ee7b7}
+.tag-blue{background:rgba(0,120,212,.15);color:#93c5fd}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.tp-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0}
+.tp-card{background:rgba(0,120,212,.07);border:1px solid var(--bd);border-radius:10px;padding:10px 9px;font-size:.74rem}
+.tc-icon{font-size:1.3rem;margin-bottom:4px}
+.tc-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.82rem;color:var(--ab);margin-bottom:3px}
+.tc-desc{color:#94a3b8;line-height:1.45}
+.tp-list{display:flex;flex-direction:column;gap:5px;margin:7px 0}
+.tp-item{background:rgba(0,0,0,.15);border-radius:7px;padding:6px 9px;font-size:.75rem;color:#cbd5e1}
+.ti-key{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--cy);font-size:.8rem;display:block;margin-bottom:1px}
+.tp-chips{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.chip{background:rgba(0,120,212,.1);border:1px solid rgba(0,120,212,.22);border-radius:10px;padding:3px 9px;font-size:.68rem;color:var(--ab)}
+.chip-p{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:#6ee7b7}
+.chip-r{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:#fca5a5}
+.chip-g{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25);color:#fde68a}
+.chip-b{background:rgba(0,120,212,.1);border-color:rgba(0,120,212,.25);color:#93c5fd}
+.chip-a{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.25);color:#c4b5fd}
+.tp-tip{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.18);border-radius:8px;padding:9px 11px;font-size:.74rem;color:#cbd5e1;margin-top:10px}
+.tp-hierarchy{display:flex;flex-direction:column;align-items:center;gap:3px;margin:8px 0}
+.th-level{width:100%;max-width:350px;text-align:center;padding:7px 12px;border:1px solid;border-radius:8px;font-size:.78rem;font-weight:600}
+.th-arrow{color:var(--dm);font-size:.8rem}
+
+/* Flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:center;padding:10px 0}
+.fc-progress{width:100%;max-width:420px}
+.fc-prog-bar{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.fc-prog-fill{height:100%;background:linear-gradient(90deg,var(--az),var(--cy));transition:width .3s}
+.fc-prog-txt{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.52rem;color:var(--dm);margin-top:3px}
+.fc-stats{display:flex;gap:7px;justify-content:center}
+.fc-scene{perspective:900px;width:min(380px,90vw);height:min(220px,40vw)}
+.fc-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.fc-card-inner.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fc-front{background:linear-gradient(135deg,rgba(0,120,212,.15),rgba(0,80,160,.1));border:1px solid rgba(0,212,255,.3)}
+.fc-back{background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(0,150,100,.07));border:1px solid rgba(16,185,129,.3);transform:rotateY(180deg)}
+.fc-front-lbl{font-family:'Space Mono',monospace;font-size:.5rem;color:var(--dm);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.fc-q{font-family:'Rajdhani',sans-serif;font-size:clamp(.95rem,2.2vw,1.15rem);font-weight:700;color:var(--tx);line-height:1.4}
+.fc-hint{font-size:.62rem;color:var(--dm);margin-top:8px}
+.fc-back-lbl{font-family:'Space Mono',monospace;font-size:.5rem;color:rgba(16,185,129,.7);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.fc-a{font-size:.78rem;color:#e2e8f0;line-height:1.5;white-space:pre-line;max-height:150px;overflow-y:auto}
+.fc-a::-webkit-scrollbar{width:2px}.fc-a::-webkit-scrollbar-thumb{background:var(--gn);border-radius:1px}
+.fc-nav{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.fc-ctr{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--dm)}
+.fc-btns{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.fc-filter-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}
+
+/* Glossary */
+.gloss-wrap{display:flex;flex-direction:column;gap:10px}
+.gloss-top{display:flex;flex-direction:column;gap:7px}
+.gloss-search{width:100%;background:rgba(0,120,212,.08);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.82rem;outline:none}
+.gloss-search:focus{border-color:var(--cy)}
+.gloss-alpha{display:flex;flex-wrap:wrap;gap:4px}
+.galpha{font-family:'Space Mono',monospace;font-size:.58rem;padding:3px 7px;border-radius:6px;cursor:pointer;background:rgba(0,120,212,.07);border:1px solid rgba(0,120,212,.18);color:var(--dm);transition:all .15s}
+.galpha:hover,.galpha.active{background:rgba(0,120,212,.22);border-color:var(--cy);color:var(--cy)}
+.gloss-list{display:flex;flex-direction:column;gap:5px}
+.gi{background:rgba(0,120,212,.04);border:1px solid var(--bd);border-radius:9px;padding:10px 12px}
+.gi-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.gi-term{font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;color:var(--ab)}
+.gi-cat{font-family:'Space Mono',monospace;font-size:.5rem;padding:2px 7px;border-radius:8px;background:rgba(0,120,212,.12);border:1px solid rgba(0,120,212,.22);color:var(--dm)}
+.gi-def{font-size:.74rem;color:#94a3b8;line-height:1.5}
+
+@media(max-width:480px){
+  .modes{grid-template-columns:1fr 1fr}
+  .r-stats{grid-template-columns:repeat(2,1fr)}
+  .rush-wrap{grid-template-columns:1fr 1fr 1fr;gap:5px;padding:52px 5px 10px}
+  .z-txt{font-size:.6rem}
+  .fc-scene{height:min(190px,44vw)}
+  .tp-grid2,.tp-grid3{grid-template-columns:1fr}
+}
+
+</style></head><body>
+
+<div class="orb o1"></div><div class="orb o2"></div>
+<button class="lang-btn" id="lang-btn" onclick="cycleLang()">🌐 FR</button>
+<div class="fb-f"><div class="fb-t" id="fb"></div></div>
+
+<div class="scr" id="s-title">
+  <div class="logo-row"><div class="logo-icon">☁️</div><div class="logo-txt" id="t-logo">AZURE RUSH</div></div>
+  <div class="tagline" id="t-sub">AZ-900 · EXAM SIMULATOR</div>
+  <div class="modes">
+    <div class="mc" onclick="startExam()">
+      <div class="mc-ico">📋</div><div class="mc-name" id="t-en">EXAM MODE</div>
+      <div class="mc-desc" id="t-ed">40 questions, 65 min, pass = 700/1000</div>
+      <div class="mc-badge be" id="t-eb">OFFICIAL FORMAT</div>
+    </div>
+    <div class="mc" onclick="showDomain()">
+      <div class="mc-ico">🎯</div><div class="mc-name" id="t-pn">PRACTICE</div>
+      <div class="mc-desc" id="t-pd">Choose domain, no timer, full explanations</div>
+      <div class="mc-badge bp" id="t-pb">BY DOMAIN</div>
+    </div>
+    <div class="mc" onclick="startRush()">
+      <div class="mc-ico">⚡</div><div class="mc-name" id="t-rn">RUSH MODE</div>
+      <div class="mc-desc" id="t-rd">Click zones with correct answer! 30s each</div>
+      <div class="mc-badge br" id="t-rb">SPEED GAME</div>
+    </div>
+    <div class="mc" onclick="showStudy()">
+      <div class="mc-ico">📖</div><div class="mc-name" id="t-sn">STUDY</div>
+      <div class="mc-desc" id="t-sd">Topics, flashcards &amp; glossary</div>
+      <div class="mc-badge bs" id="t-sb">STUDY GUIDE</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+    <div class="pill" id="t-total">☁️ 0 questions</div>
+    <div class="pill">🏆 <span id="t-best" class="pv">—</span></div>
+  </div>
+</div>
+
+<div class="scr off" id="s-domain">
+  <div class="scr-ttl" id="t-dtt">SELECT DOMAIN</div>
+  <div class="dom-list" id="dom-list"></div>
+  <button class="btn btn-g btn-sm" onclick="show('title')" id="t-bk">← Back</button>
+</div>
+
+<div class="scr off" id="s-game">
+  <div class="gw">
+    <div class="hud">
+      <div class="hud-l">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="q-cnt" id="q-cnt">Q 1/40</div>
+          <div class="prog-t" style="flex:1"><div class="prog-f" id="prog-f" style="width:0%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="pill">✓ <span class="pv" id="st-ok">0</span></div>
+          <div class="pill">✗ <span class="pv" id="st-wr" style="color:var(--rd)">0</span></div>
+          <div class="pill">🔥 <span class="pv" id="st-st">0</span></div>
+        </div>
+      </div>
+      <div class="hud-r">
+        <div class="tmr" id="tmr-w">
+          <svg width="40" height="40" viewBox="0 0 40 40">
+            <circle class="tc-bg" cx="20" cy="20" r="16"/>
+            <circle class="tc-ar" id="tc-ar" cx="20" cy="20" r="16" stroke-dasharray="100" stroke-dashoffset="0"/>
+          </svg>
+          <div class="tmr-txt" id="tmr-txt">—</div>
+        </div>
+        <button class="btn btn-g btn-sm" onclick="confirmQuit()" id="t-qt">Quit</button>
+      </div>
+    </div>
+    <div class="dtag">Domain: <span id="dtag-v">—</span></div>
+    <div class="qa" id="qa">
+      <div class="qnum" id="qnum">QUESTION 1</div>
+      <div class="qtxt" id="qtxt">Loading…</div>
+      <div class="opts" id="opts"></div>
+      <div class="expl" id="expl"></div>
+    </div>
+    <div class="bbar">
+      <div class="sc-disp" id="t-sc-w"><span class="sc-val" id="sc-val">0</span>Score</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-g btn-sm" id="btn-next" onclick="nextQ()" style="display:none" id="t-nx">Next →</button>
+        <button class="btn btn-p btn-sm" id="btn-skip" onclick="skipQ()" id="t-sk">Skip</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scr off" id="s-rush">
+  <div class="rush-wrap" id="rush-wrap">
+    <div class="r-hud">
+      <div class="rh-l">
+        <div class="pill">Q <span class="pv" id="r-cnt">1</span></div>
+        <div class="pill">✓ <span class="pv" id="r-ok">0</span></div>
+        <div class="pill">✗ <span class="pv" id="r-wr" style="color:var(--rd)">0</span></div>
+      </div>
+      <div class="rh-r">
+        <div class="pill">⏱ <span class="pv" id="r-tmr">30</span></div>
+        <div class="pill">🔥 <span class="pv" id="r-st">0</span></div>
+        <button class="btn btn-g btn-sm" onclick="show('title')">✕</button>
+      </div>
+    </div>
+    <div class="r-combo" id="r-combo">🔥 COMBO!</div>
+
+    <div class="zone" data-zone="0" onclick="rushPick(0)">
+      <div class="z-key">↑</div>
+      <div class="z-txt" id="zt0">A</div>
+    </div>
+    <div class="zone" data-zone="1" onclick="rushPick(1)">
+      <div class="z-key">←</div>
+      <div class="z-txt" id="zt1">B</div>
+    </div>
+    <div class="zone zc">
+      <div class="rush-q" id="rush-q">Loading…</div>
+    </div>
+    <div class="zone" data-zone="2" onclick="rushPick(2)">
+      <div class="z-key">→</div>
+      <div class="z-txt" id="zt2">C</div>
+    </div>
+    <div class="zone" data-zone="3" onclick="rushPick(3)">
+      <div class="z-key">↓</div>
+      <div class="z-txt" id="zt3">D</div>
+    </div>
+
+    <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:9px">
+      <div class="pill">🏆 <span class="pv" id="r-sc">0</span></div>
+    </div>
+    <div class="r-prog-wrap"><div class="r-prog" id="r-prog" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div class="scr off" id="s-result">
+  <div class="r-ring">
+    <svg width="108" height="108" viewBox="0 0 108 108">
+      <circle class="rg-bg" cx="54" cy="54" r="46"/>
+      <circle class="rg-f" id="rg-f" cx="54" cy="54" r="46" stroke-dasharray="289" stroke-dashoffset="289"/>
+    </svg>
+    <div class="rg-sc"><div class="rg-pct" id="rg-pct">0%</div><div class="rg-lbl">SCORE</div></div>
+  </div>
+  <div class="r-verdict" id="r-verdict">—</div>
+  <div id="r-sub" style="font-size:.78rem;color:#94a3b8"></div>
+  <div class="r-stats" id="r-stats"></div>
+  <div class="wl" id="wl" style="display:none">
+    <h4 id="t-wr-h">⚡ REVIEW THESE</h4>
+    <div id="wl-items"></div>
+  </div>
+  <div class="res-btns">
+    <button class="btn btn-p" onclick="restartMode()" id="t-rtr">Retry</button>
+    <button class="btn btn-g btn-sm" onclick="show('title')" id="t-mn">Menu</button>
+  </div>
+</div>
+
+<div class="scr off" id="s-study">
+  <div class="study-wrap">
+    <div class="study-hdr">
+      <h2 id="t-study-h">STUDY</h2>
+      <button class="btn btn-g btn-sm" onclick="show('title')" id="t-sbk">← Back</button>
+    </div>
+    <div class="study-tabs">
+      <div class="stab active" id="stab-topics" onclick="studyTab('topics')" data-pane="topics-pane" id2="t-topics">TOPICS</div>
+      <div class="stab" id="stab-cards" onclick="studyTab('cards')" data-pane="cards-pane" id2="t-cards">FLASHCARDS</div>
+      <div class="stab" id="stab-gloss" onclick="studyTab('gloss')" data-pane="gloss-pane" id2="t-gloss">GLOSSARY</div>
+    </div>
+    <div class="study-pane">
+      <div class="pane active" id="topics-pane"><div class="topic-acc" id="topic-acc"></div></div>
+      <div class="pane" id="cards-pane">
+        <div class="fc-wrap" id="fc-wrap">
+          <div class="fc-progress" id="fc-progress">
+            <div class="fc-prog-bar"><div class="fc-prog-fill" id="fc-prog-f" style="width:0%"></div></div>
+            <div class="fc-prog-txt"><span id="fc-pos">1 / 40</span><div class="fc-stats"><span id="fc-known" style="color:var(--gn)">0 known</span><span id="fc-unk" style="color:var(--am)">0 to review</span></div></div>
+          </div>
+          <div class="fc-scene" id="fc-scene" onclick="fcFlip()">
+            <div class="fc-card-inner" id="fc-inner">
+              <div class="fc-face fc-front">
+                <div class="fc-front-lbl">TERM / CONCEPT</div>
+                <div class="fc-q" id="fc-q">Loading…</div>
+                <div class="fc-hint" id="fc-hint">Tap to flip</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-back-lbl">ANSWER</div>
+                <div class="fc-a" id="fc-a">…</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-nav">
+            <button class="btn btn-g btn-sm" onclick="fcPrev()">←</button>
+            <div class="fc-ctr" id="fc-ctr">1 / 40</div>
+            <button class="btn btn-g btn-sm" onclick="fcNext()">→</button>
+          </div>
+          <div class="fc-btns">
+            <button class="btn btn-sm" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);color:#6ee7b7" onclick="fcMark(true)" id="t-known">Know It ✓</button>
+            <button class="btn btn-sm" style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#fde68a" onclick="fcMark(false)" id="t-unk">Review ✗</button>
+            <button class="btn btn-g btn-sm" onclick="fcShuffle()" id="t-shuf">Shuffle</button>
+          </div>
+          <div class="fc-filter-row">
+            <button class="btn btn-g btn-sm" id="fc-filter-btn" onclick="fcToggleFilter()" id="t-filter">All Cards</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane" id="gloss-pane">
+        <div class="gloss-wrap">
+          <div class="gloss-top">
+            <input class="gloss-search" id="gloss-search" placeholder="Search glossary..." oninput="renderGloss()">
+            <div class="gloss-alpha" id="gloss-alpha"></div>
+          </div>
+          <div class="gloss-list" id="gloss-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var Q=[[1, "Which cloud service model gives you the MOST control over infrastructure?", ["SaaS", "PaaS", "IaaS", "Serverless"], 2, "IaaS gives you control over OS, middleware, and applications. Azure manages physical hardware, network fabric, and the hypervisor."], [1, "Microsoft 365 is an example of which cloud service model?", ["IaaS", "PaaS", "SaaS", "FaaS"], 2, "SaaS delivers fully managed software over the internet. You consume it without managing any infrastructure or platform."], [1, "Azure App Service is classified as:", ["IaaS", "PaaS", "SaaS", "FaaS"], 1, "PaaS: you deploy code; Azure manages OS, runtime, patching, and scaling infrastructure automatically."], [1, "Azure Functions is an example of:", ["IaaS", "PaaS", "Serverless/FaaS", "SaaS"], 2, "Functions is serverless FaaS \u2014 write event-triggered code; Azure handles provisioning, scaling, and per-execution billing."], [1, "ELASTICITY in cloud computing means:", ["24/7 availability", "Automatically scaling resources up or down based on demand", "Automatic data backup", "Global content distribution"], 1, "Elasticity automatically increases resources during demand spikes and decreases them when demand drops, optimizing cost."], [1, "PRIMARY financial advantage of moving from CapEx to OpEx:", ["Eliminates all IT costs", "Converts large upfront investments into predictable pay-as-you-go expenses", "Reduces staff salaries", "Eliminates software licensing"], 1, "Cloud shifts from upfront capital expenditure on hardware (CapEx) to operational pay-as-you-go expenses (OpEx) \u2014 no large upfront costs."], [1, "Which deployment model runs on a provider's shared infrastructure?", ["Private Cloud", "Hybrid Cloud", "Public Cloud", "Community Cloud"], 2, "Public cloud resources are owned by Microsoft and shared across many tenants over the internet. Examples: Azure, AWS, GCP."], [1, "Which deployment model COMBINES on-premises with public cloud?", ["Private Cloud", "Public Cloud", "Hybrid Cloud", "Multi-Cloud"], 2, "Hybrid Cloud connects on-premises infrastructure with public cloud, letting workloads move between them as needed."], [1, "In Shared Responsibility, who is ALWAYS responsible for physical datacenter security?", ["The customer", "The cloud provider", "Joint responsibility", "Third-party auditors"], 1, "Physical security (building, hardware, guards) is always the cloud provider's responsibility across ALL service models."], [1, "In a SaaS model, the customer is responsible for:", ["OS patching", "Runtime management", "Their own data and user access management", "Physical hardware"], 2, "In SaaS the provider manages everything; customers manage their own data, identities, and user access settings."], [1, "Azure Availability Zones are:", ["Geographically separated regions", "Physically separate datacenters within ONE region with independent power, cooling, networking", "Virtual networks", "Billing boundaries"], 1, "Each AZ is 1+ datacenters with independent infrastructure. At least 3 per enabled region. Protects against single datacenter failures."], [1, "An Azure Region is:", ["A single datacenter", "A geographic area of 1+ datacenters connected by low-latency network", "A group of subscriptions", "All Azure services worldwide"], 1, "A region is a geographic area with one or more datacenters connected via dedicated low-latency network. Examples: East US, West Europe."], [1, "Azure REGION PAIRS primarily provide:", ["Reduced costs", "Disaster recovery \u2014 if one region fails, services failover to its paired region", "Faster compute", "More services"], 1, "Region pairs are 300+ miles apart. Azure updates them sequentially (not simultaneously). Most services replicate between pairs for DR."], [1, "HIGH AVAILABILITY means:", ["100% uptime guarantee", "Services remain accessible with minimal downtime despite component failures", "Free service during outages", "Automatic cost reduction"], 1, "HA ensures minimal downtime through redundancy across multiple fault domains, zones, or regions. No service guarantees 100% uptime."], [1, "RESILIENCY in cloud refers to:", ["Preventing all failures", "The ability to recover from failures and continue functioning", "Always-on monitoring", "Automatic cost reduction"], 1, "Resiliency is the ability to recover from failures, achieved through redundancy, replication, failover, and retry logic."], [1, "DISASTER RECOVERY (DR) refers to:", ["Daily file backups", "Strategies to restore IT systems after a catastrophic failure or event", "Preventing all cyberattacks", "Reducing cloud costs"], 1, "DR involves processes to recover systems after major events. Azure: paired regions, Azure Backup, and Azure Site Recovery."], [1, "FAULT TOLERANCE means a system:", ["Never has errors", "Continues operating even when individual components fail", "Automatically reduces cost", "Only runs in premium regions"], 1, "Fault-tolerant systems keep running despite component failures using redundancy: multiple instances, availability zones, load balancing."], [1, "Azure's default pricing model is:", ["Annual flat fee", "Monthly subscription", "Pay-as-you-go (consumption-based)", "Per-user licensing"], 2, "Azure charges for actual consumption \u2014 you pay for what you use, no upfront commitment required (unless choosing Reserved Instances)."], [1, "AGILITY in cloud computing means:", ["Automatic server patching", "Rapidly provisioning and changing resources to respond to business needs", "Physical server mobility", "Cost reduction only"], 1, "Cloud agility means quickly spinning up services and scaling without lengthy hardware procurement and datacenter setup cycles."], [1, "Which is NOT a NIST characteristic of cloud computing?", ["On-demand self-service", "Broad network access", "Fixed resource allocation", "Measured service"], 2, "NIST's 5 cloud characteristics: On-demand self-service, Broad network access, Resource pooling, Rapid elasticity, Measured service. Fixed allocation contradicts cloud."], [1, "ON-DEMAND SELF-SERVICE means:", ["A help desk is available 24/7", "Users can provision resources WITHOUT human interaction with the provider", "Resources are always free", "Data is stored on-demand"], 1, "Users can provision computing capabilities automatically, without requiring human interaction from the service provider."], [1, "Azure SOVEREIGN CLOUDS are designed for:", ["Cheaper pricing", "Government and regulated industries requiring strict data sovereignty and compliance", "Faster performance", "More service options"], 1, "Sovereign clouds (Azure Government, Azure China 21Vianet) are physically isolated from public Azure for regulatory compliance."], [1, "VERTICAL SCALING (Scale Up) means:", ["Adding more VM instances", "Increasing the resources of an existing resource (more CPU/RAM)", "Adding more regions", "Increasing user count"], 1, "Vertical scaling changes resource size \u2014 e.g., upgrading a VM from 4 vCPUs to 8 vCPUs. Horizontal scaling adds/removes instances."], [1, "HORIZONTAL SCALING (Scale Out) means:", ["Increasing VM size", "Adding more instances of a resource to distribute load", "Adding more storage disks", "Increasing network bandwidth"], 1, "Horizontal scaling adds more identical resource instances \u2014 e.g., adding 3 more VMs behind a load balancer. Also called 'scale out'."], [1, "Availability Sets distribute VMs across:", ["Multiple regions", "Fault Domains (separate power/network) AND Update Domains (sequential maintenance)", "Multiple subscriptions", "Multiple storage accounts"], 1, "Availability Sets ensure VMs span separate physical racks (Fault Domains) and maintenance windows (Update Domains), achieving 99.95% SLA."], [1, "Azure Geographies ensure:", ["All data in one datacenter", "Data residency and compliance boundaries within defined geographic markets", "Lower prices", "Faster network speeds"], 1, "Azure Geographies define market areas (e.g., Europe, Americas) containing 2+ regions, ensuring data residency requirements are met."], [1, "Which is an advantage of cloud vs on-premises?", ["More physical control", "Guaranteed fixed costs", "Global deployment in minutes instead of months", "Less service variety"], 2, "Cloud enables global deployment in minutes. On-premises hardware procurement, datacenter setup, and configuration can take months."], [1, "The CONSUMPTION-BASED model means:", ["Pay a fixed monthly fee", "Pay only for resources you actually use, when you use them", "Buy hardware upfront", "Pay per user always"], 1, "Consumption-based pricing aligns costs with actual usage. Idle resources cost nothing. Scales naturally with demand."], [1, "MULTI-CLOUD means:", ["Multiple accounts on one provider", "Using services from multiple cloud providers simultaneously", "Cloud + on-premises together", "Using multiple Azure regions"], 1, "Multi-cloud uses 2+ cloud providers. Azure Arc helps manage resources across Azure, AWS, and GCP from a single control plane."], [1, "LIFT-AND-SHIFT migration means:", ["Completely rewriting the application", "Moving an app to cloud with minimal changes to its architecture", "Only moving data", "Deleting on-premises first"], 1, "Lift-and-shift (rehost) migrates apps to cloud with minimal changes \u2014 fastest approach but doesn't leverage cloud-native features."], [1, "99.9% SLA allows approximately how much downtime per YEAR?", ["52 minutes", "8.7 hours", "4.4 hours", "1 day"], 1, "99.9% SLA = 0.1% downtime. 0.001 \u00d7 8,760 hours/year = ~8.76 hours of allowed downtime per year."], [1, "Deploying VMs across AVAILABILITY ZONES achieves which SLA?", ["99.9%", "99.95%", "99.99%", "100%"], 2, "Deploying 2+ VMs across AZs achieves 99.99% SLA (~52 minutes downtime/year) vs. 99.9% for single VM with premium storage."], [1, "CapEx stands for:", ["Capital Extension", "Cloud Application Expense", "Capital Expenditure", "Capacity Expenditure"], 2, "CapEx is upfront spending on physical assets \u2014 servers, networking equipment \u2014 the traditional on-premises datacenter model."], [1, "OpEx stands for:", ["Operational Excellence", "Operational Expenditure", "Optimized Extension", "Outbound Expenditure"], 1, "OpEx is ongoing costs like subscriptions and utilities. Cloud converts CapEx hardware investments to OpEx pay-as-you-go spending."], [1, "PRIVATE CLOUD is best defined as:", ["The cheapest option", "Cloud infrastructure operated solely for one organization \u2014 on-premises or by a third party", "A community-shared cloud", "Azure's default model"], 1, "Private cloud gives full control over hardware and software \u2014 ideal for regulated industries with strict data sovereignty requirements."], [1, "Geographic distribution of cloud resources provides:", ["Eliminates internet dependency", "Users get lower latency by accessing resources from nearby infrastructure", "Removes all compliance needs", "Makes all data public"], 1, "Azure's global network of regions lets you deploy closer to users, reducing latency and improving performance worldwide."], [1, "In IaaS, the customer is responsible for:", ["Physical servers", "Network fabric", "Operating system, middleware, and applications", "Building cooling systems"], 2, "In IaaS: customer manages OS, patches, apps, runtime, and data. Provider manages: physical hardware, network infrastructure, virtualization."], [1, "Azure EDGE ZONES are used for:", ["Storing backups", "Ultra-low latency workloads by running Azure services close to end users or devices", "High-security government data", "Free-tier services"], 1, "Azure Edge Zones extend Azure to the network edge, enabling sub-10ms latency for gaming, AR/VR, and smart manufacturing scenarios."], [2, "Azure Virtual Machines are classified as:", ["SaaS", "PaaS", "IaaS", "Serverless"], 2, "VMs are IaaS. You manage OS, apps, and configuration. Azure manages physical hardware, network fabric, and the hypervisor."], [2, "Which service runs containers WITHOUT managing VMs or clusters?", ["AKS", "Azure VMs", "Azure Container Instances (ACI)", "Azure Batch"], 2, "ACI is the fastest way to run containers \u2014 no infrastructure management. Pay per second. Best for short-running isolated containers."], [2, "Azure Kubernetes Service (AKS) control plane is:", ["Billed hourly", "FREE \u2014 Microsoft manages it; you only pay for worker node VMs", "Billed per pod", "Included only in Premium tier"], 1, "AKS manages the Kubernetes control plane for free. You pay only for worker node VMs, storage, and networking."], [2, "Azure Functions Consumption plan bills on:", ["Monthly subscription", "Number of VMs used", "Number of executions and execution duration", "Number of users"], 2, "Consumption plan bills per execution + duration. Includes 1 million free executions/month. Scales to zero automatically when idle."], [2, "Azure Batch is designed for:", ["Hosting websites", "Large-scale parallel and HPC jobs using a managed pool of VMs", "Container orchestration", "NoSQL databases"], 1, "Azure Batch manages a pool of VMs for parallel computational jobs: rendering, simulations, genomics. Auto-scales compute as needed."], [2, "Azure Logic Apps is:", ["A VM orchestration service", "A low-code workflow automation platform with 400+ connectors for integrating apps and services", "A NoSQL database", "A monitoring platform"], 1, "Logic Apps automates business workflows visually \u2014 connect SAP, Salesforce, Office 365, and custom apps without writing code."], [2, "VM Scale Sets enable:", ["Storing data across accounts", "Deploying and auto-scaling a group of IDENTICAL VMs behind a load balancer", "Container registry management", "DNS management"], 1, "VM Scale Sets deploy up to 1,000 identical VMs that auto-scale based on CPU, memory, or custom metrics. Integrates with Load Balancer."], [2, "Azure Spot VMs are:", ["Highest-performance VMs", "Unused Azure capacity at up to 90% discount \u2014 evictable with 30-second notice when capacity needed", "Reserved instances", "Always-available VMs"], 1, "Spot VMs use spare Azure compute capacity. Azure can preempt them when capacity is needed. Best for fault-tolerant batch workloads."], [2, "Azure App Service Plans define:", ["The programming language used", "The compute resources (CPU, RAM, region, tier) allocated to hosted apps", "The database schema", "The network topology"], 1, "App Service Plan is the underlying compute. Multiple apps can share one plan. Tiers: Free, Shared, Basic, Standard, Premium, Isolated."], [2, "Azure Container Registry (ACR) is used to:", ["Run containers", "Store and manage private Docker container images and Helm charts", "Monitor containers", "Orchestrate containers"], 1, "ACR is a managed private Docker registry. Integrates with AKS, ACI, and CI/CD pipelines. Supports geo-replication for global distribution."], [2, "Azure Static Web Apps provides:", ["A VPN tunnel", "Hosting for static frontends (React/Angular/Vue) with serverless API, CI/CD, SSL, and global CDN", "Block storage", "SQL databases"], 1, "Static Web Apps builds from GitHub/Azure DevOps, distributes via CDN, includes a serverless Functions API, and provides free SSL certificates."], [2, "Azure Spring Apps is designed for:", ["Windows services", "Java Spring Boot microservices \u2014 fully managed hosting with monitoring and auto-scaling", "Game development", "IoT devices"], 1, "Azure Spring Apps is PaaS for Java Spring Boot/Spring Cloud. Microsoft handles infrastructure, monitoring, config server, and service registry."], [2, "Azure Durable Functions enables:", ["Always-on VMs", "Stateful long-running serverless workflows: chaining, fan-out/fan-in, human approval flows", "Relational databases", "Container management"], 1, "Durable Functions adds stateful patterns to serverless \u2014 enabling complex workflows without managing state in external storage."], [2, "N-series VMs are optimized for:", ["Web hosting", "GPU workloads: AI/ML training, 3D rendering, visualization, and scientific computing", "General purpose", "Memory-intensive databases"], 1, "N-series VMs have NVIDIA GPUs (V100, K80, T4). Used for deep learning training, inference, rendering, and HPC workloads."], [2, "Azure DevTest Labs helps:", ["Production database management", "Quickly creating dev/test VM environments with cost controls and automatic shutdown", "Running production workloads", "Container orchestration"], 1, "DevTest Labs provides pre-configured VMs for testing with automatic shutdown, spending limits, and developer self-service provisioning."], [2, "Azure App Service supports which programming languages?", ["Only C# and .NET", "Only Java", "Python, Node.js, .NET, Java, PHP, Ruby, and custom containers", "Only Python and Node.js"], 2, "App Service supports: .NET, .NET Core, Java, Node.js, Python, PHP, Ruby, and any language via custom containers (Docker)."], [2, "Azure Container Instances (ACI) vs AKS \u2014 when is ACI preferred?", ["Long-running microservices needing orchestration", "Short-lived isolated tasks, CI/CD jobs, or event-driven workloads without orchestration complexity", "When you need Kubernetes features", "When you need auto-scaling of many pods"], 1, "ACI: no cluster management, fastest to start, pay per second. AKS: full Kubernetes orchestration for long-running containerized applications."], [2, "Azure Blob Storage is optimized for:", ["Relational data", "Unstructured data \u2014 images, videos, backups, logs \u2014 at any scale", "SMB file shares", "Message queuing"], 1, "Blob Storage is Azure's object storage. Three access tiers: Hot (frequent), Cool (infrequent, 30-day min), Archive (rare, 180-day min)."], [2, "Azure Blob Storage ARCHIVE tier is:", ["Best for frequently accessed data", "Cheapest storage cost but with hours of rehydration delay \u2014 best for rarely accessed compliance data", "Best for real-time analytics", "Best for website static content"], 1, "Archive: cheapest storage cost but highest retrieval cost. Rehydration takes hours. 180-day minimum retention period applies."], [2, "Azure Files provides:", ["Object storage", "Fully managed file shares accessible via SMB 3.0 and NFS 4.1 \u2014 mountable by Windows, Linux, macOS simultaneously", "Block storage volumes", "Message queuing"], 1, "Azure Files works like a network drive in the cloud. Supports AD authentication and Azure File Sync for caching hot files locally."], [2, "Azure Queue Storage is used for:", ["Storing images", "Asynchronous message passing between app components \u2014 decoupling producers from consumers", "Hosting databases", "Running containers"], 1, "Queue messages are up to 64KB each, max TTL 7 days. Decouples producers/consumers for reliability and independent scaling."], [2, "Azure Disk Storage provides:", ["Object storage", "Managed block-level volumes attached to Azure VMs \u2014 Ultra Disk, Premium SSD, Standard SSD, Standard HDD", "File shares", "Message queuing"], 1, "Managed disks handle replication automatically. Ultra Disk: sub-ms latency. Premium SSD: high-performance production workloads."], [2, "LRS (Locally Redundant Storage) stores:", ["1 copy", "3 copies within a SINGLE datacenter", "3 copies across 3 datacenters", "6 copies across 2 regions"], 1, "LRS maintains 3 copies within a single datacenter. Lowest cost but no protection against datacenter-level failure."], [2, "GRS (Geo-Redundant Storage) replicates data:", ["Within one datacenter", "Within one region only", "Across TWO geographic regions 300+ miles apart", "To all Azure regions"], 2, "GRS replicates 3 times locally (LRS) PLUS asynchronously to a paired secondary region. Provides 16 nines of durability."], [2, "ZRS (Zone-Redundant Storage) replicates data:", ["Within one datacenter", "Across 3 Availability Zones in one region synchronously", "Across 2 regions", "Across all regions"], 1, "ZRS synchronously replicates across 3 AZs in one region. Protects against single datacenter failure within the region."], [2, "Azure Data Lake Storage Gen2 is built on:", ["Azure SQL", "Azure Blob Storage with hierarchical namespace added for analytics", "Azure Files", "Azure Queue"], 1, "Data Lake Gen2 adds hierarchical namespace (folder structure) to Blob Storage, enabling efficient analytics with Hadoop and Spark."], [2, "Azure Table Storage is:", ["A relational database", "A schema-less NoSQL key-attribute store \u2014 no joins or foreign keys", "Block storage", "File sharing"], 1, "Table Storage stores entities with properties. Schema-less \u2014 different entities can have different properties. Ideal for logs and user data."], [2, "Azure Site Recovery (ASR) provides:", ["File backup", "Disaster recovery \u2014 continuously replicates VMs to a secondary region for failover during outages", "Container replication", "Storage replication only"], 1, "ASR replicates VMs, physical servers, and workloads to Azure or secondary region with configurable low RTO/RPO targets."], [2, "Azure GZRS (Geo-Zone-Redundant Storage) combines:", ["Only local redundancy", "ZRS (3 AZs in primary region) PLUS GRS (async replication to secondary region) \u2014 highest durability", "Only geographic redundancy", "Premium + Standard storage"], 1, "GZRS provides protection against both zone failures AND regional disasters. Provides 16 nines of durability with 99.99% read availability."], [2, "Azure File Sync enables:", ["Database synchronization", "Caching frequently used files locally while storing full content in Azure Files (cloud tiering)", "Container image sync", "Policy synchronization"], 1, "File Sync replicates Windows Server shares to Azure Files. Hot files cached locally; cold files tiered to cloud saving local disk space."], [2, "Azure Backup stores backups in:", ["Azure VMs", "Recovery Services Vault with configurable geo-redundancy", "Azure Files", "Azure Queue"], 1, "Recovery Services Vault is the storage container for Azure Backup and Azure Site Recovery data with backup policies and retention rules."], [2, "Azure Storage Account type that supports ALL storage services is:", ["BlockBlobStorage", "FileStorage", "StorageV2 (General Purpose v2)", "Premium FileStorage"], 2, "GPv2 (StorageV2) supports Blobs (all tiers), Files, Queues, Tables, and Disks \u2014 the standard choice for most scenarios."], [2, "Azure Virtual Network (VNet) is:", ["A CDN", "Azure's isolated private network \u2014 you control IP ranges, subnets, routing, and security", "A DNS service", "A VPN tunnel"], 1, "VNet is the fundamental Azure networking building block. Define address space (CIDR), create subnets, configure NSGs and route tables."], [2, "Network Security Groups (NSGs) filter traffic based on:", ["Data encryption level", "Source/destination IP, port, and protocol \u2014 with priority-based allow/deny rules", "User identity", "Billing tier"], 1, "NSGs are stateful firewalls for Azure resources. Rules have priority 100-4096 (lower = higher priority). Apply to subnets or NICs."], [2, "Azure Load Balancer operates at OSI Layer:", ["Layer 2", "Layer 3", "Layer 4 (TCP/UDP)", "Layer 7 (HTTP/HTTPS)"], 2, "Load Balancer distributes inbound TCP/UDP traffic across backend VMs. For Layer-7 HTTP routing with URL rules, use Application Gateway."], [2, "Azure Application Gateway includes which optional security feature?", ["DDoS Protection", "Web Application Firewall (WAF) \u2014 protects against OWASP Top 10 attacks", "VPN encryption", "DNS filtering"], 1, "WAF on Application Gateway defends against SQL injection, XSS, CSRF, and other OWASP attacks using Core Rule Sets (CRS)."], [2, "Azure VPN Gateway creates:", ["A private dedicated circuit", "Encrypted IPsec/IKE tunnel OVER the public internet between Azure and on-premises or between VNets", "A fiber optic connection", "A wireless link"], 1, "VPN Gateway uses IPsec/IKE over public internet. Types: Site-to-Site (S2S), Point-to-Site (P2S), VNet-to-VNet. Traffic is encrypted."], [2, "Azure ExpressRoute creates:", ["An internet VPN tunnel", "A PRIVATE dedicated circuit to Azure BYPASSING the public internet \u2014 via a connectivity provider", "A wireless link", "A DNS tunnel"], 1, "ExpressRoute provides reliable, consistent connectivity with lower latency than VPN. Used by banks, hospitals, and enterprises with strict compliance."], [2, "KEY DIFFERENCE: VPN Gateway vs ExpressRoute?", ["VPN is faster", "ExpressRoute = private dedicated connection; VPN Gateway = encrypted public internet", "ExpressRoute is cheaper", "VPN is more reliable"], 1, "ExpressRoute: private, dedicated, consistent, lower latency, higher cost. VPN: uses public internet, encrypted, cheaper, variable latency."], [2, "Azure CDN is used to:", ["Run databases", "Cache static content at 120+ global edge PoPs to reduce latency for users worldwide", "Create VPN tunnels", "Manage DNS records"], 1, "Azure CDN caches images, CSS, JS, and video at edge locations. Reduces origin server load and dramatically improves global load times."], [2, "Azure Front Door is:", ["A physical datacenter entrance", "A global Layer-7 load balancer and CDN with WAF, URL-based routing, and SSL offload", "A VPN gateway", "A storage service"], 1, "Front Door globally routes web traffic using Anycast, provides WAF, accelerates apps with split-TCP, and includes custom domains/SSL."], [2, "Azure DNS allows you to:", ["Block DNS queries", "Host your DNS zones on Azure's global Anycast infrastructure for fast, reliable name resolution", "Create VPN tunnels", "Monitor network traffic"], 1, "Azure DNS hosts zones using the same Anycast infrastructure as Microsoft. Supports A, AAAA, CNAME, MX, NS, SOA, SRV, TXT records."], [2, "Azure Private Endpoint connects:", ["A VNet to the internet", "A VNet privately to an Azure PaaS service using a private IP \u2014 traffic stays on Microsoft's network", "Two VNets", "Two on-premises networks"], 1, "Private Endpoint gives a PaaS service a private IP in your VNet. Traffic never crosses the public internet, preventing data exfiltration."], [2, "Azure Firewall is:", ["A physical firewall", "A managed stateful firewall-as-a-service with HA, auto-scaling, FQDN filtering, and threat intelligence", "An NSG", "An antivirus service"], 1, "Azure Firewall is Layer 4/7 managed firewall. Use for centralized network policy enforcement across VNets, spokes, and on-premises connections."], [2, "VNet Peering connects:", ["A VNet to the internet", "Two Azure VNets (same or different regions) using Microsoft's backbone \u2014 no public internet or gateways", "A VNet to on-premises", "All subscriptions automatically"], 1, "VNet Peering is non-transitive. Traffic uses Microsoft's backbone network \u2014 not the public internet. Low latency, high bandwidth."], [2, "Azure Bastion provides:", ["Object storage", "Secure browser-based RDP/SSH to VMs without exposing public IP addresses or open inbound ports", "DNS management", "Container orchestration"], 1, "Azure Bastion enables RDP/SSH into VMs from the Azure Portal over TLS \u2014 VMs need no public IPs or open RDP/SSH ports, reducing attack surface."], [2, "Azure Traffic Manager is:", ["A physical router", "A DNS-based global load balancer routing users to the best endpoint using configurable routing policies", "A Layer-4 load balancer", "A VPN service"], 1, "Traffic Manager uses DNS with policies: Performance, Weighted, Priority, Geographic, MultiValue. Health probes detect and remove failed endpoints."], [2, "Azure DDoS Protection Standard adds over Basic:", ["Nothing extra", "Advanced analytics, real-time telemetry, cost protection guarantee, and 24/7 DDoS Rapid Response support", "Free DDoS only", "DNS filtering only"], 1, "Basic: free, auto-enabled, protects Azure infrastructure. Standard: per-VNet paid, adaptive tuning, mitigation reports, SLA-backed cost protection."], [2, "Application Security Groups (ASGs) allow:", ["SQL optimization", "Grouping VMs logically to apply NSG rules without specifying IP addresses \u2014 reference groups in rules", "Container scheduling", "DNS management"], 1, "ASGs let you define security policies based on application roles (web servers, DB servers) and reference those groups in NSG rules \u2014 no IP management."], [2, "Azure SQL Database is classified as:", ["IaaS", "PaaS \u2014 Microsoft manages OS, SQL Server engine, patching, backups, and HA", "SaaS", "Serverless only"], 1, "Azure SQL Database is fully managed PaaS. Choose DTU or vCore purchasing model. Built-in HA, automatic backups, and threat detection."], [2, "Azure Cosmos DB is a:", ["Relational SQL database", "Globally distributed, multi-model NoSQL database with 99.999% SLA", "Data warehouse", "In-memory cache"], 1, "Cosmos DB supports: Core (SQL), MongoDB, Cassandra, Gremlin (graph), and Table APIs. Multi-region writes. Tunable consistency levels."], [2, "Azure SQL Managed Instance differs from Azure SQL Database by offering:", ["Lower cost", "Near 100% SQL Server compatibility \u2014 SQL Agent, linked servers, CLR \u2014 ideal for lift-and-shift migrations", "NoSQL support", "Serverless compute only"], 1, "SQL MI provides features absent from Azure SQL Database: SQL Server Agent, cross-database queries, linked servers, CLR, and Service Broker."], [2, "Azure Cache for Redis provides:", ["Long-term archival", "In-memory data store for sub-millisecond caching, session storage, and pub/sub messaging", "Block storage", "Container registry"], 1, "Redis Cache reduces database load by caching frequently accessed data. Azure manages the Redis server, HA, patching, and scaling automatically."], [2, "Azure Synapse Analytics combines:", ["VMs and storage", "SQL data warehouse + Apache Spark analytics + data integration pipelines in a unified workspace", "CDN and DNS", "IaaS and SaaS"], 1, "Synapse: SQL Pools (MPP data warehouse), Spark Pools (big data), Data Integration (ADF-based pipelines), and Synapse Link for real-time analytics."], [2, "Azure Data Factory is used for:", ["Hosting web apps", "ETL/ELT data pipelines \u2014 orchestrating data movement between 90+ source/sink connectors", "Container management", "DNS hosting"], 1, "ADF is Azure's managed data integration service. Build pipelines to ingest, transform, and load data for analytics and ML workloads."], [2, "Azure SQL Elastic Pools are best for:", ["Running Kubernetes", "Multiple databases sharing a resource pool \u2014 optimizes cost for databases with variable/unpredictable usage patterns", "Storing images", "Identity management"], 1, "Elastic Pools share DTUs or vCores across databases. When one DB spikes, it uses resources idle databases aren't consuming \u2014 great for SaaS apps."], [2, "Azure Databricks is:", ["A database service", "An Apache Spark-based analytics platform for big data and ML with collaborative notebooks and Delta Lake", "A VPN service", "A DNS resolver"], 1, "Databricks provides managed Spark clusters, Delta Lake, MLflow for ML lifecycle, and Unity Catalog for data governance. Supports Python, Scala, R, SQL."], [2, "Azure Stream Analytics is used for:", ["Batch analytics on historical data", "Real-time SQL-based analytics on streaming data from IoT Hub and Event Hubs", "DNS management", "Container orchestration"], 1, "Stream Analytics processes millions of events/second using SQL-like queries. Outputs to Power BI dashboards, storage, databases, or Functions."], [2, "Azure Database for PostgreSQL Flexible Server provides:", ["A Windows-only database", "Fully managed PostgreSQL with zone-redundant HA, flexible scaling, and read replicas", "A NoSQL database", "An in-memory cache"], 1, "PostgreSQL Flexible Server offers better control over maintenance windows, cost optimization, and HA. Original Single Server tier is now retired."], [2, "Azure Cosmos DB STRONGEST consistency level is:", ["Eventual", "Consistent Prefix", "Session", "Strong"], 3, "Strong consistency: reads always return the most recent committed write. Eventual: lowest latency but may return stale data. Session is default."], [2, "Azure Cognitive Services provides:", ["VM management", "Pre-built AI APIs for vision, speech, language, and decision \u2014 no ML expertise needed", "Block storage", "DNS hosting"], 1, "Cognitive Services are REST APIs and SDKs: Computer Vision, Face, Speech-to-Text, Text Analytics, Translator, Form Recognizer, and more."], [2, "Azure Machine Learning provides:", ["A managed SQL database", "End-to-end MLOps: build, train, deploy, and monitor ML models at enterprise scale", "A CDN", "A networking tool"], 1, "Azure ML: AutoML, drag-and-drop designer, Python SDK, model registry, deployment to AKS/ACI, and monitoring for data drift detection."], [2, "Azure OpenAI Service provides:", ["Free access to all AI models", "Enterprise access to OpenAI models (GPT-4, DALL-E, Whisper) with Azure security and compliance", "Physical GPU rental", "Open-source training"], 1, "Azure OpenAI hosts OpenAI models within Azure's secure infrastructure: Azure AD auth, private VNet, content filtering, GDPR/HIPAA compliance."], [2, "Azure Bot Service is used to:", ["Manage VMs", "Build and deploy intelligent chatbots integrated with Teams, Slack, and custom web channels", "Store large datasets", "Run HPC workloads"], 1, "Bot Service uses Bot Framework SDK and integrates with Cognitive Services for NLP. Deploy to Teams, Facebook, Slack, and custom channels."], [2, "Azure IoT Hub provides:", ["A web host", "Bidirectional communication between millions of IoT devices and the cloud \u2014 telemetry, commands, device management", "Object storage", "DNS management"], 1, "IoT Hub handles device-to-cloud telemetry, cloud-to-device commands, device registration, provisioning, and security at massive scale."], [2, "KEY DIFFERENCE: IoT Hub vs IoT Central?", ["They are identical", "IoT Hub is PaaS (build custom solutions); IoT Central is SaaS (no-code IoT platform ready-made)", "IoT Central is more expensive", "IoT Hub is for consumers only"], 1, "IoT Hub: managed service for building custom IoT solutions. IoT Central: fully managed SaaS IoT application platform \u2014 no infrastructure coding needed."], [2, "Azure Event Grid is:", ["A physical event venue", "A serverless pub/sub event routing service \u2014 delivers events from sources to handlers near-instantly", "A database", "A monitoring service"], 1, "Event Grid routes events from sources (Blob, Custom Topics) to handlers (Functions, Logic Apps, webhooks). Serverless, pay per event."], [2, "Azure Service Bus is an enterprise messaging broker supporting:", ["Only email", "Message queues (point-to-point) and topics (pub/sub) with guaranteed delivery, FIFO, and dead-lettering", "Container deployment", "SQL queries"], 1, "Service Bus provides reliable ordered messaging: dead-letter queues, sessions, duplicate detection, transactions. Unlike Event Grid, it stores messages."], [2, "Azure Event Hubs is optimized for:", ["File storage", "Ingesting millions of events per second \u2014 big data streaming pipeline for telemetry and logs", "DNS hosting", "VM management"], 1, "Event Hubs is a streaming platform compatible with Apache Kafka. Captures events to Blob/Data Lake. Used for telemetry, click-stream, and ML pipelines."], [2, "Azure Cognitive Search provides:", ["Physical server search", "AI-powered cloud search with full-text, semantic ranking, vector search, and AI enrichment (OCR, NLP)", "Container search", "DNS lookup"], 1, "Cognitive Search indexes Azure Storage, SQL, Cosmos DB. AI enrichment extracts text from images/documents. Supports vector search for RAG scenarios."], [2, "Azure Form Recognizer (Document Intelligence) extracts:", ["Only text", "Structured data \u2014 text, tables, key-value pairs \u2014 from invoices, receipts, ID cards using AI", "Only images", "Only metadata"], 1, "Document Intelligence uses ML models to extract structured data: invoices, receipts, tax forms, ID documents, and custom document layouts."], [2, "Azure Sphere provides:", ["VM management", "End-to-end IoT security \u2014 secure MCU hardware + specialized OS + cloud-based security service", "Big data analytics", "Container orchestration"], 1, "Azure Sphere: Certified MCU (hardware root of trust), Azure Sphere OS (Linux, minimal attack surface), and Security Service (certs, updates)."], [2, "Azure Notification Hubs enables:", ["Sending emails", "Push notifications to millions of iOS (APNs), Android (FCM), and Windows (WNS) devices from any backend", "Container deployment", "DNS management"], 1, "Notification Hubs abstracts all push notification platforms behind one API. Send targeted, segmented, or broadcast notifications at scale."], [2, "Azure Maps provides:", ["Physical maps printing", "Geospatial APIs: maps, geocoding (address to coordinates), routing, real-time traffic, weather, and spatial analytics", "DNS services", "Container management"], 1, "Azure Maps enables location-aware applications: interactive maps, route calculation, address geocoding, real-time traffic data, and spatial queries."], [2, "Azure Digital Twins is used for:", ["Hosting web apps", "Creating live digital models of physical environments (buildings, factories, cities) to simulate and optimize them", "SQL databases", "Running containers"], 1, "Digital Twins models real-world environments as knowledge graphs. Ingest IoT data to keep models current. Used in smart buildings and manufacturing."], [3, "Azure Resource Manager (ARM) is:", ["A physical server tool", "Azure's management layer through which ALL operations \u2014 Portal, CLI, PowerShell, REST API \u2014 pass", "A database", "A monitoring service"], 1, "ARM is the control plane for Azure. All resource operations go through ARM for consistent RBAC enforcement, tagging, and resource management."], [3, "ARM Templates provide:", ["Manual resource creation", "Infrastructure as Code \u2014 declarative JSON for repeatable, consistent, idempotent Azure deployments", "Monitoring dashboards", "User management"], 1, "ARM Templates are idempotent JSON files. Deploy the same template multiple times \u2014 Azure creates resources if missing, updates if they exist."], [3, "Azure Bicep is:", ["A fitness feature", "A DSL that simplifies ARM templates \u2014 cleaner syntax, type safety, modules \u2014 compiles to ARM JSON", "A monitoring agent", "A container tool"], 1, "Bicep is Microsoft's preferred IaC language for Azure. Simpler than ARM JSON: no brackets, type checking, first-class VS Code IDE support."], [3, "Azure Cloud Shell provides:", ["Physical server access", "Browser-based authenticated shell with Bash (Azure CLI) and PowerShell pre-installed \u2014 no local install needed", "A VM GUI", "DNS configuration"], 1, "Cloud Shell is accessible from portal.azure.com, docs, VS Code, and Azure Mobile App. Has persistent Azure Files storage for scripts."], [3, "Azure CLI vs Azure PowerShell \u2014 what is true?", ["CLI only on Windows", "Both manage Azure resources \u2014 CLI uses az commands (Bash-friendly), PowerShell uses Verb-Noun cmdlets", "PowerShell only on macOS", "Only one can be used"], 1, "Both are cross-platform (Windows, macOS, Linux). CLI: az commands. PowerShell: Get-Az, New-Az, Remove-Az module cmdlets."], [3, "Azure DevOps provides:", ["Only version control", "Complete DevOps platform: Boards, Repos (Git), Pipelines (CI/CD), Test Plans, and Artifacts (packages)", "Only project management", "Physical infrastructure"], 1, "Azure DevOps covers full SDLC: Agile boards, Git hosting, YAML/visual build-and-release pipelines, test management, and package feeds."], [3, "Azure Arc enables:", ["Faster internet", "Managing on-premises, multi-cloud, and edge resources using Azure tools (ARM, Policy, RBAC, Monitor)", "Free storage", "DNS management"], 1, "Azure Arc projects non-Azure resources into ARM. Manage Windows/Linux servers, Kubernetes, and SQL Server anywhere using Azure tooling."], [3, "Azure Automation provides:", ["Manual management", "Runbooks (PowerShell/Python), Desired State Configuration, Update Management, and Inventory tracking", "Physical hardware management", "Only billing automation"], 1, "Automation reduces manual IT work. Runbooks automate recurring tasks. DSC manages VM config state. Update Management patches Windows/Linux."], [3, "Azure Monitor is used to:", ["Manage identities", "Collect, analyze, and act on telemetry (metrics and logs) from Azure resources, VMs, and applications", "Create virtual networks", "Deploy ARM templates"], 1, "Azure Monitor is the central observability platform: Metrics, Logs (KQL/Log Analytics), Alerts, Application Insights, and Dashboards."], [3, "Azure Advisor provides:", ["VM templates", "Personalized recommendations for Cost, Security, Reliability, Operational Excellence, and Performance", "Physical server management", "DNS configuration"], 1, "Advisor analyzes your Azure usage and configuration, then recommends improvements across 5 pillars. Free and continuously updated."], [3, "Azure Service Health provides:", ["Global weather data", "Personalized alerts for Azure platform issues, planned maintenance, and health advisories for YOUR resources", "All service metrics", "DNS health checks"], 1, "Service Health shows: current service issues, planned maintenance, health advisories, and root cause analysis (RCA). Set personalized alerts."], [3, "Azure Application Insights is part of:", ["Azure SQL Database", "Azure Monitor \u2014 APM for monitoring live apps: performance, exceptions, user behavior, and distributed tracing", "Azure Active Directory", "Azure CDN"], 1, "Application Insights: request rates, response times, exception traces, dependency tracking, user sessions, and distributed tracing across microservices."], [3, "Azure Monitor LOG ANALYTICS uses:", ["SQL", "KQL (Kusto Query Language)", "Python", "XML"], 1, "KQL is used to query Log Analytics workspaces. Optimized for log and time-series data. Syntax: Table | where | project | summarize | render."], [3, "Azure RBAC provides:", ["Network filtering", "Granular access control \u2014 assign roles to security principals at a specific scope", "Data encryption", "Automatic scaling"], 1, "RBAC has 3 elements: Security principal (who), Role definition (what permissions), Scope (which resources). Permissions cascade downward."], [3, "Azure RBAC OWNER role can:", ["Read only", "Read and write resources", "Read, write, AND manage RBAC assignments to others", "Read and write but not manage access"], 2, "Owner has full control including granting RBAC roles to others. Contributor: read/write but no RBAC management. Reader: read-only."], [3, "Azure Policy DENY effect means:", ["Log non-compliant resources", "BLOCK creation/update of resources that do NOT comply with the policy rule", "Auto-fix resources", "Send emails only"], 1, "Deny prevents deployment of non-compliant resources. If a user tries to deploy to a restricted region, the deployment fails with a policy denial error."], [3, "Azure Policy AUDIT effect means:", ["Block non-compliant resources", "Log non-compliant resources WITHOUT blocking them \u2014 for visibility and reporting", "Auto-fix resources", "Send security alerts"], 1, "Audit flags non-compliant resources in the activity log without blocking creation. Use to assess impact before switching to Deny effect."], [3, "Azure Policy INITIATIVES (Policy Sets) are:", ["Individual policy rules", "Collections of related policies grouped to achieve one compliance goal", "Billing reports", "VM configuration templates"], 1, "Initiatives group policies \u2014 e.g., CIS Azure Foundations Benchmark contains 100+ policies. Assign one initiative instead of many individual policies."], [3, "Azure Management Groups are:", ["Groups of Azure service types", "Containers ABOVE subscriptions for applying governance (RBAC, Policy) that cascades to all children", "Physical server groups", "Billing accounts"], 1, "Management Groups sit above subscriptions. Policies and RBAC applied to a management group cascade to all subscriptions and resources within it."], [3, "Azure governance hierarchy BROADEST to MOST SPECIFIC:", ["Resource \u2192 RG \u2192 Subscription \u2192 MG \u2192 Tenant", "Tenant Root \u2192 Management Groups \u2192 Subscriptions \u2192 Resource Groups \u2192 Resources", "Subscription \u2192 Tenant \u2192 RG \u2192 Resource", "RG \u2192 Subscription \u2192 MG \u2192 Resource"], 1, "Azure hierarchy: Tenant Root > Management Groups (nested up to 6 levels) > Subscriptions > Resource Groups > Resources."], [3, "Resource Locks types are:", ["ReadOnly and Write", "ReadOnly (no changes or delete) and Delete (no delete; modifications allowed)", "CreateOnly and DeleteOnly", "Full and Partial"], 1, "ReadOnly: prevents all changes and deletion. Delete: allows read/write but prevents deletion. Locks override RBAC \u2014 even Owners cannot bypass."], [3, "Azure Tags are:", ["Physical server labels", "Metadata name-value pairs applied to resources for organization, cost tracking, and automation", "DNS records", "Security rules"], 1, "Tags like Environment=Production or Department=Finance appear in billing reports, can be targeted by Azure Policy, and used in automation scripts."], [3, "Azure Blueprints package together:", ["Only RBAC", "Policies, RBAC assignments, resource groups, and ARM templates \u2014 assigned to subscriptions to enforce standards", "Only ARM templates", "Only billing reports"], 1, "Blueprints ensure new subscriptions comply with organizational standards by consistently deploying pre-defined resources and access controls."], [3, "LEAST PRIVILEGE principle means:", ["Giving all users admin rights", "Granting only the minimum permissions needed for a job \u2014 no more", "Sharing credentials between teams", "Allowing all firewall traffic"], 1, "Least privilege minimizes blast radius of security incidents. Use narrow roles (e.g., Storage Blob Data Reader not Contributor), limit scope."], [3, "Azure Policy REMEDIATION TASKS automatically:", ["Delete non-compliant resources", "Fix existing non-compliant resources using DeployIfNotExists or Modify policy effects", "Block new resource creation", "Send only email alerts"], 1, "Remediation tasks trigger automated fixes \u2014 e.g., auto-deploy Log Analytics agent or enable diagnostic settings on existing non-compliant resources."], [3, "Azure Resource Locks OVERRIDE:", ["NSG rules", "RBAC \u2014 even subscription Owners cannot delete a locked resource without first removing the lock", "Policy definitions", "Cost Management settings"], 1, "Resource Locks sit above RBAC. Even an Owner with full permissions cannot delete a resource with a Delete lock without first removing the lock."], [3, "Azure Active Directory (Microsoft Entra ID) is:", ["Windows AD hosted in cloud", "Microsoft's cloud-based IAM for authenticating users and authorizing access to apps and resources", "A file storage service", "A virtual network"], 1, "Azure AD (Entra ID) uses OAuth 2.0, OpenID Connect, SAML 2.0. Supports SSO for thousands of apps. Internet-facing unlike on-prem AD."], [3, "An Azure AD TENANT is:", ["A physical server", "Your organization's dedicated, isolated instance of Azure AD \u2014 created when you sign up for Azure", "A subscription", "A resource group"], 1, "A tenant is your organization's dedicated identity directory in Azure AD. One tenant can have multiple Azure subscriptions."], [3, "Multi-Factor Authentication (MFA) requires:", ["Only a password", "Two or more factors: password PLUS phone app, SMS, or biometric \u2014 reducing account compromise risk by 99.9%", "Only a hardware token", "Only fingerprint"], 1, "MFA reduces account compromise risk by 99.9% per Microsoft. Azure AD MFA supports: Authenticator app, SMS, voice call, OATH hardware tokens."], [3, "Azure AD Conditional Access allows:", ["Automatic data backup", "Granular access policies based on user, device, location, app, and risk level \u2014 grant, block, or require MFA", "VM scaling", "DNS management"], 1, "Conditional Access is the Azure AD access policy engine. Example: require MFA for admins signing in from outside corporate network."], [3, "Azure Key Vault is used to:", ["Store VM images", "Securely store secrets, encryption keys, and certificates with HSM backing and full audit logging", "Monitor performance", "Create network rules"], 1, "Key Vault centralizes secret management. Eliminates secrets in code. Managed Identities + Key Vault = secure credential-free app access."], [3, "Managed Identities in Azure:", ["Require manual secret rotation", "Automatically provide Azure resources with Azure AD identity \u2014 no credentials to manage in code", "Only work for VMs", "Require a separate license"], 1, "System-assigned: created with resource, deleted with it. User-assigned: standalone, shared across resources. Azure rotates tokens automatically."], [3, "Azure Service Principals are:", ["Human user accounts", "Non-human identities for apps, services, or automation scripts to authenticate and access Azure resources", "Physical hardware", "DNS records"], 1, "Service Principals are app identities in Azure AD. Has Client ID + Secret/Certificate. Assign RBAC roles to control what they can access."], [3, "Microsoft Defender for Cloud provides:", ["Physical security", "Unified security posture management (CSPM) and threat protection across Azure, hybrid, and multi-cloud", "Email filtering", "Bandwidth management"], 1, "Defender for Cloud: Secure Score, security recommendations, threat detection per workload (VMs, SQL, Storage, Containers, App Service), compliance."], [3, "Microsoft Sentinel is:", ["A physical guard service", "Cloud-native SIEM and SOAR \u2014 collects data, detects threats with AI/ML, and automates responses via playbooks", "A DNS tool", "A load balancer"], 1, "Sentinel ingests data from Microsoft 365, Azure, and 3rd-party sources. Uses ML for anomaly detection. Logic Apps playbooks automate incident response."], [3, "Azure SECURE SCORE represents:", ["CPU performance", "A measurement of security posture \u2014 higher score means better security aligned with Microsoft best practices", "Service availability %", "Cost optimization level"], 1, "Secure Score increases as you implement Defender for Cloud recommendations. Score = points earned / total possible points \u00d7 100."], [3, "Zero Trust security model principles:", ["Trust everything inside network", "1) Verify explicitly, 2) Use least privilege, 3) Assume breach \u2014 validate all requests regardless of their origin", "Share all credentials", "Use only physical firewalls"], 1, "Zero Trust assumes compromise. Verify every request (identity, device, location). Use JIT/JEA. Segment networks. Encrypt everything. Monitor continuously."], [3, "Azure DDoS Protection Standard adds over Basic:", ["Nothing extra", "Advanced analytics, real-time telemetry, cost protection guarantee, and 24/7 DDoS Rapid Response support", "Free DDoS only", "DNS protection only"], 1, "Basic: free, auto-enabled, protects Azure platform. Standard: per-VNet paid, adaptive tuning, attack mitigation flows, SLA-backed cost protection."], [3, "Microsoft Purview Information Protection helps:", ["Secure physical buildings", "Classify, label, and protect sensitive documents/emails \u2014 labels apply markings and optional encryption wherever content travels", "Manage network groups", "Monitor VMs"], 1, "Labels (Public, Confidential, Highly Confidential) persist with documents. Protection includes encryption, access restrictions, and usage tracking."], [3, "Azure Identity Protection detects:", ["Network anomalies only", "User and sign-in risks: leaked credentials, impossible travel, anonymous IPs, and malware-linked IP addresses", "Only failed logins", "Only external threats"], 1, "Identity Protection uses ML to detect suspicious behaviors. Risk-based policies auto-trigger MFA, password reset, or block access based on risk level."], [3, "SSPR (Self-Service Password Reset) allows:", ["Admins to reset all passwords", "Users to reset their own passwords without helpdesk \u2014 using registered authentication methods", "Automatic password generation", "Forcing password expiry"], 1, "SSPR reduces helpdesk load. Users verify identity (authenticator app, email, phone) then reset their own password. Requires Azure AD P1/P2."], [3, "Azure Pricing Calculator is used to:", ["Monitor current Azure costs", "Estimate monthly cost of Azure services BEFORE deploying \u2014 configure resources and see estimated prices", "Enforce compliance", "Create virtual machines"], 1, "Pricing Calculator lets you add Azure services, customize configuration (region, tier, hours), and see estimated monthly costs before deploying."], [3, "Azure TCO Calculator is used to:", ["Monitor Azure spending", "Estimate cost SAVINGS when migrating on-premises workloads to Azure vs current on-prem infrastructure costs", "Deploy resources", "Manage RBAC"], 1, "TCO Calculator models on-prem costs (hardware, power, datacenter space, IT staff, software licenses) vs equivalent Azure services to show potential savings."], [3, "Azure Cost Management + Billing provides:", ["VM provisioning", "Cost analysis, budget alerts, spending recommendations, and billing invoice management", "Network management", "DNS configuration"], 1, "Cost Management shows spending by service, resource, tag, or location. Set budgets with email alerts. Recommends savings based on usage patterns."], [3, "Azure Reserved Instances save money by:", ["Using spot pricing", "Pre-committing to 1 or 3 years of VM usage \u2014 up to 72% savings over pay-as-you-go pricing", "Auto-deleting unused resources", "Sharing instances"], 1, "Reserved Instances: 1-year (~40% savings) or 3-year (~72% savings). Flexible scope. Can be exchanged or cancelled."], [3, "Azure Spot VMs save money by using:", ["The fastest compute", "Unused Azure capacity at up to 90% discount \u2014 evictable with 30-second notice when capacity is needed", "Reserved capacity", "Shared physical hardware"], 1, "Spot VMs: ideal for fault-tolerant, interruptible workloads: batch jobs, dev/test, rendering. NOT suitable for production databases or web servers."], [3, "Azure Free Trial subscription includes:", ["Unlimited free compute", "$200 credit for 30 days PLUS 12 months of popular free services", "A free enterprise license", "Unlimited storage"], 1, "Free Trial: $200 credit (30 days) + 12 months free popular services (750 hrs B1s VM, 5GB Blob, etc.) + always-free services."], [3, "Azure Cost Management BUDGET ALERTS:", ["Automatically stop resources when exceeded", "Send notifications when actual or forecasted spending reaches defined thresholds \u2014 resources keep running", "Delete resources at threshold", "Double your spending limit"], 1, "Budget alerts notify stakeholders via email or action groups at configured thresholds. Resources continue running \u2014 alerts only, no automatic stop."], [3, "Azure Advisor cost recommendations suggest:", ["Only new resources", "Right-sizing underutilized VMs, shutting down idle resources, buying Reserved Instances for predictable workloads", "Only expired resources", "Only networking resources"], 1, "Advisor analyzes VM metrics over 14 days and recommends downsizing underutilized or shutting down idle VMs. Significant compute cost savings possible."], [3, "Azure HYBRID BENEFIT allows:", ["Automatic migration", "Using existing Windows Server and SQL Server licenses with Software Assurance to reduce Azure VM costs", "Free VMs for life", "Automatic scaling"], 1, "Hybrid Benefit lets you reuse Windows Server and SQL Server licenses (with Software Assurance) on Azure \u2014 paying only the base compute rate."], [3, "Azure Enterprise Agreement (EA) is designed for:", ["Individual developers", "Large organizations committing Azure spend for 3 years in exchange for volume discounts and centralized billing", "Free trial users", "CSP partners only"], 1, "EA provides: volume pricing, monetary commitment pre-purchase, centralized administration, and Software Assurance benefits for large organizations."], [3, "Azure SLAs define:", ["Azure pricing", "Microsoft's minimum uptime guarantees \u2014 if missed, customers receive service credits", "Data backup frequency", "Security standards"], 1, "SLAs specify minimum uptime %. If Microsoft fails to meet SLA, customers receive credits (10-25% of monthly bill). Preview services have no SLA."], [3, "99.99% SLA allows approximately how much downtime per year?", ["8.7 hours", "52 minutes", "4.4 hours", "1 day"], 1, "99.99% = 0.01% downtime. 0.0001 \u00d7 8,760 hours = ~0.876 hours (~52 minutes per year, or ~4.4 minutes per month)."], [3, "Which Azure support plan is FREE with all subscriptions?", ["Developer", "Standard", "Basic", "Professional Direct"], 2, "Basic support is free and includes billing/subscription support, documentation, self-help resources, Azure Advisor recommendations, and community forums."], [3, "Which support plan gives 24/7 support with <1hr response for critical issues?", ["Basic", "Developer", "Standard", "Professional Direct"], 3, "Professional Direct: 24/7, <1hr Sev A (critical), proactive guidance, and operations reviews. Standard: 24/7 but <2hr critical response."], [3, "Azure Developer support plan covers:", ["24/7 production support", "Business hours support for NON-PRODUCTION environments with <8hr Sev C and <4hr Sev B response times", "No technical support", "Only billing support"], 1, "Developer plan: business hours technical support for dev/test environments. Not designed for production critical issues."], [3, "Azure Well-Architected Framework has how many pillars?", ["3", "4", "5", "7"], 2, "WAF has 5 pillars: Reliability, Security, Cost Optimization, Operational Excellence, and Performance Efficiency."], [3, "Azure Well-Architected Framework pillars are:", ["Security, Cost, Speed, Reliability, Scalability", "Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency", "HA, DR, Security, Compliance, Cost", "IaaS, PaaS, SaaS, Serverless, Hybrid"], 1, "WAF pillars: Reliability (HA/DR), Security (protect data), Cost Optimization (eliminate waste), Operational Excellence (DevOps), Performance Efficiency (scaling)."], [3, "Azure Cloud Adoption Framework (CAF) provides:", ["Physical server guides", "Proven guidance for adopting Azure \u2014 strategy, planning, landing zones, migration, governance, and management", "Free Azure credits", "Automatic migration tools"], 1, "CAF is Microsoft's comprehensive cloud adoption guide. Phases: Strategy, Plan, Ready (Landing Zones), Adopt (Migrate/Innovate), Govern, Manage."], [3, "Service Trust Portal provides:", ["VM performance data", "Microsoft's compliance reports, audit documents, and data protection information (ISO, SOC, GDPR, HIPAA)", "Network topology maps", "Cost analysis"], 1, "Service Trust Portal is Microsoft's compliance resource: audit reports, data protection documents, and resources for regulators and compliance officers."], [3, "GDPR primarily requires:", ["Only EU companies to comply", "Any organization processing personal data of EU residents to follow data protection rules \u2014 worldwide", "Only government agencies", "Only social media"], 1, "GDPR applies worldwide to organizations processing EU/EEA personal data. Key: lawful basis, data minimization, right to erasure, 72-hour breach notification."], [3, "Azure Government Cloud is:", ["A government-funded free cloud", "A physically isolated Azure instance for US government \u2014 meeting FedRAMP, ITAR, CJIS, and DoD requirements", "An Azure region in Washington D.C.", "A cheaper Azure version"], 1, "Azure Government has physical and logical isolation from commercial Azure. Operated exclusively by screened US persons for strict government compliance."], [3, "Microsoft Compliance Manager helps:", ["Build VMs", "Assess, track, and improve compliance posture using prebuilt regulatory assessments (GDPR, ISO 27001, NIST, HIPAA)", "Monitor networks", "Manage costs"], 1, "Compliance Manager provides 300+ prebuilt assessments, shows improvement actions, assigns tasks, and tracks compliance score over time."], [3, "Azure China 21Vianet is:", ["Azure's fastest region", "A physically isolated Azure instance operated by 21Vianet for data sovereignty compliance within China", "A CDN service", "A free tier"], 1, "Azure China is operated by Shanghai Blue Cloud Technology (21Vianet). Microsoft provides technology; 21Vianet operates it to comply with Chinese law."], [3, "Azure Resource Graph enables:", ["Physical resource tracking", "Fast KQL querying of Azure resource configuration across ALL subscriptions at scale", "DNS management", "Container deployment"], 1, "Resource Graph queries your entire Azure inventory at scale without iterating through each subscription. Great for compliance and inventory queries."], [3, "The Microsoft Trust Center provides:", ["Azure pricing", "Information about Microsoft's approach to security, privacy, compliance, and data protection practices", "VM guides", "Network tools"], 1, "Trust Center explains Microsoft's security practices, privacy commitments, compliance certifications, and how data is protected across Microsoft cloud services."]];
+var CARDS=[{"f": "What is IaaS?", "b": "Infrastructure as a Service. You manage: OS, middleware, apps, and data.\nProvider manages: hardware, network, hypervisor.\nExample: Azure Virtual Machines."}, {"f": "What is PaaS?", "b": "Platform as a Service. You manage: apps and data.\nProvider manages: OS, runtime, patching, infrastructure.\nExample: Azure App Service, Azure SQL Database."}, {"f": "What is SaaS?", "b": "Software as a Service. Provider manages EVERYTHING \u2014 you just use the software.\nExample: Microsoft 365, Dynamics 365, GitHub."}, {"f": "What is the Shared Responsibility Model?", "b": "Defines who secures what:\n\u2022 Cloud Provider always: physical, network, hypervisor\n\u2022 Customer always: data, identities, access\n\u2022 Shared (varies by IaaS/PaaS/SaaS): OS, apps, network controls"}, {"f": "CapEx vs OpEx?", "b": "CapEx = Capital Expenditure: large upfront investment in physical hardware.\nOpEx = Operational Expenditure: ongoing pay-as-you-go costs.\nCloud computing shifts CapEx \u2192 OpEx."}, {"f": "What is an Availability Zone?", "b": "Physically separate datacenter(s) within ONE Azure region,\nwith independent power, cooling, and networking.\nAt least 3 per enabled region.\nDeploying across AZs achieves 99.99% SLA."}, {"f": "What is an Azure Region Pair?", "b": "Two Azure regions within the same geography, 300+ miles apart.\nAzure updates paired regions sequentially (not simultaneously).\nUsed for disaster recovery and data residency compliance."}, {"f": "Elasticity vs Scalability?", "b": "Scalability: ability to handle increased load by adding resources (manual or planned).\nElasticity: AUTOMATIC scaling up when demand increases AND down when demand decreases.\nCloud provides both."}, {"f": "What is Azure VNet?", "b": "Virtual Network \u2014 Azure's isolated private network.\nYou define: IP address ranges (CIDR), subnets, route tables, NSGs.\nResources in a VNet can communicate securely."}, {"f": "What is an NSG?", "b": "Network Security Group \u2014 stateful firewall.\nFilters inbound/outbound traffic using rules based on:\n\u2022 Source/destination IP\n\u2022 Port\n\u2022 Protocol (TCP/UDP)\nApplied to subnets or NICs."}, {"f": "Load Balancer vs Application Gateway?", "b": "Load Balancer: Layer 4 (TCP/UDP), distributes traffic across VMs.\nApplication Gateway: Layer 7 (HTTP/HTTPS), routes by URL path,\nsupports WAF, SSL offload, cookie affinity.\nKey: LB = network layer, AppGW = app layer."}, {"f": "VPN Gateway vs ExpressRoute?", "b": "VPN Gateway: encrypted IPsec/IKE tunnel over PUBLIC internet.\nExpressRoute: PRIVATE dedicated circuit via connectivity provider (bypasses internet).\nExpressRoute: lower latency, higher cost, more reliable."}, {"f": "What is Azure AD / Entra ID?", "b": "Microsoft's cloud-based Identity and Access Management.\nProvides: SSO, MFA, Conditional Access, B2B, B2C.\nUses: OAuth 2.0, OpenID Connect, SAML 2.0.\nNOT the same as Windows Active Directory."}, {"f": "What is RBAC?", "b": "Role-Based Access Control.\n3 key elements:\n1. Security Principal (who: user, group, managed identity)\n2. Role Definition (permissions: Owner, Contributor, Reader)\n3. Scope (resource, resource group, subscription, MG)"}, {"f": "What is Azure Policy?", "b": "Enforces organizational compliance rules for Azure resources.\nEffects:\n\u2022 Deny \u2014 block non-compliant resources\n\u2022 Audit \u2014 log without blocking\n\u2022 DeployIfNotExists \u2014 auto-remediate\n\u2022 Modify \u2014 auto-modify properties\nGroup policies into Initiatives."}, {"f": "What is Azure Key Vault?", "b": "Secure store for:\n\u2022 Secrets (API keys, passwords, connection strings)\n\u2022 Encryption keys (for data-at-rest encryption)\n\u2022 Certificates (TLS/SSL)\nHSM-backed, full audit logging.\nUse with Managed Identities for credential-free app access."}, {"f": "What is a Managed Identity?", "b": "Azure AD identity automatically created for an Azure resource.\nNo credentials to manage in code.\nTypes:\n\u2022 System-assigned: tied to resource lifecycle\n\u2022 User-assigned: standalone, shareable across resources\nAzure handles token rotation."}, {"f": "What is Zero Trust?", "b": "Security model with 3 principles:\n1. Verify explicitly \u2014 always authenticate/authorize based on all available signals\n2. Use least privilege \u2014 JIT/JEA access\n3. Assume breach \u2014 minimize blast radius, encrypt, segment, monitor"}, {"f": "What is Microsoft Defender for Cloud?", "b": "Unified Cloud Security Posture Management (CSPM) and workload protection.\nProvides:\n\u2022 Secure Score (security posture measurement)\n\u2022 Security recommendations\n\u2022 Threat detection per workload type\n\u2022 Multi-cloud support (Azure, AWS, GCP, on-premises)"}, {"f": "What is Microsoft Sentinel?", "b": "Cloud-native SIEM + SOAR.\n\u2022 SIEM: Security Information and Event Management\n\u2022 SOAR: Security Orchestration, Automation, and Response\nCollects data, detects threats via AI/ML,\nautomated incident response with Logic Apps playbooks."}, {"f": "What is Azure Blob Storage?", "b": "Azure's object/unstructured data storage.\n3 access tiers:\n\u2022 Hot: frequent access, highest storage cost\n\u2022 Cool: infrequent (30-day min), lower storage cost\n\u2022 Archive: rare access (180-day min), cheapest storage, hours to retrieve"}, {"f": "Storage Redundancy: LRS / ZRS / GRS / GZRS?", "b": "LRS: 3 copies in 1 datacenter\nZRS: 3 copies across 3 AZs in 1 region\nGRS: LRS + async copy to paired region\nGZRS: ZRS + async copy to paired region (highest availability)\nAll provide 3+ copies; geo options protect against regional failures."}, {"f": "What is Azure SQL Database?", "b": "Fully managed PaaS relational database based on SQL Server.\nMicrosoft manages: OS, patching, backups, HA.\nYou choose: DTU (simple) or vCore (flexible) purchasing model.\nIncludes: built-in HA, automatic backups, threat detection."}, {"f": "What is Azure Cosmos DB?", "b": "Globally distributed, multi-model NoSQL database.\nAPIs: Core (SQL), MongoDB, Cassandra, Gremlin (graph), Table.\nFeatures: multi-region writes, 99.999% SLA, tunable consistency,\nConsistency levels: Strong \u2192 Bounded Staleness \u2192 Session \u2192 Consistent Prefix \u2192 Eventual"}, {"f": "What is ARM?", "b": "Azure Resource Manager \u2014 the management and deployment layer for Azure.\nALL operations go through ARM:\n\u2022 Azure Portal\n\u2022 Azure CLI\n\u2022 Azure PowerShell\n\u2022 REST API\nProvides: RBAC, tagging, resource locking, and template deployments."}, {"f": "What is Azure Monitor?", "b": "Central observability platform for Azure.\nCollects: Metrics (numeric time-series) + Logs (events via Log Analytics).\nFeatures:\n\u2022 Alerts (metric/log/activity)\n\u2022 Application Insights (APM)\n\u2022 Dashboards and Workbooks\n\u2022 VM Insights, Container Insights"}, {"f": "Azure Well-Architected Framework pillars?", "b": "5 pillars:\n1. Reliability \u2014 HA, DR, redundancy\n2. Security \u2014 protect data, manage access\n3. Cost Optimization \u2014 eliminate waste\n4. Operational Excellence \u2014 DevOps, automation\n5. Performance Efficiency \u2014 scaling, caching, CDN\nAssess with Azure Advisor."}, {"f": "What is Azure Arc?", "b": "Extends Azure management to any infrastructure.\nProjects on-premises servers, Kubernetes clusters, and SQL Server\ninto Azure Resource Manager.\nEnables Azure Policy, RBAC, Defender for Cloud, and Monitor\nfor resources running ANYWHERE."}, {"f": "What is AKS (Azure Kubernetes Service)?", "b": "Managed Kubernetes container orchestration.\nControl plane (master nodes): FREE \u2014 Microsoft manages it.\nYou pay for: worker node VMs, storage, networking.\nFeatures: auto-scaling, rolling updates, self-healing pods, ingress."}, {"f": "What is Azure Functions?", "b": "Serverless compute \u2014 event-triggered code, Azure manages everything.\nTriggers: HTTP, Timer, Blob, Queue, Event Hub, Service Bus.\nConsumption plan: scales to zero, 1M free executions/month, bill per execution.\nDurable Functions: stateful workflows."}, {"f": "What is the Pricing Calculator?", "b": "A FREE tool (azure.microsoft.com/pricing/calculator) to ESTIMATE costs BEFORE deploying.\nConfigure services: region, tier, quantity, hours.\nSee estimated monthly price.\nCompare options side by side.\nNOT for monitoring existing costs."}, {"f": "What is the TCO Calculator?", "b": "Total Cost of Ownership Calculator.\nEstimates SAVINGS of migrating on-premises to Azure.\nModels on-prem costs: hardware, power, datacenter space, IT staff, software licenses.\nShows comparison vs equivalent Azure services.\nHelps justify migration business case."}, {"f": "What is Azure Advisor?", "b": "Free personalized recommendation service.\nAnalyzes your Azure usage and configuration.\nRecommendations across 5 areas:\n\u2022 Cost: right-size VMs, Reserved Instances\n\u2022 Security: enable MFA, patch VMs\n\u2022 Reliability: add redundancy, backups\n\u2022 Operational Excellence: use ARM templates\n\u2022 Performance: upgrade storage tiers"}, {"f": "What is a Reserved Instance?", "b": "A 1-year or 3-year commitment to use a specific VM type in a specific region.\nSavings vs pay-as-you-go:\n\u2022 1-year: ~40% savings\n\u2022 3-year: ~72% savings\nBest for: stable, predictable production workloads.\nCan exchange or cancel (with fee)."}, {"f": "What is Azure Service Health?", "b": "Personalized dashboard for Azure platform health.\nShows:\n\u2022 Active service issues (affecting your resources)\n\u2022 Planned maintenance events\n\u2022 Health advisories\n\u2022 Root cause analysis (RCA) after incidents\nPersonalized to your subscriptions, regions, and services."}, {"f": "What is Conditional Access?", "b": "Azure AD's access policy engine.\nApply conditions to control access:\n\u2022 Who: user, group, role\n\u2022 Where: IP location, named location\n\u2022 What device: compliant, domain-joined\n\u2022 Risk: sign-in risk, user risk\nGrant, block, or require MFA based on conditions."}, {"f": "Azure Subscription types?", "b": "Free Trial: $200 credit (30 days) + 12 months free services\nPay-As-You-Go (PAYG): no commitment, pay per use\nEnterprise Agreement (EA): 3-year commitment, volume discounts\nCSP (Cloud Solution Provider): via Microsoft partners\nDev/Test: discounted rates for dev environments"}, {"f": "What is Azure Policy DeployIfNotExists?", "b": "A policy effect that automatically deploys a required resource when the condition isn't met.\nExample: if a VM is created without the Log Analytics agent,\nDeployIfNotExists automatically deploys the agent.\nRequires a remediation task to fix existing non-compliant resources."}, {"f": "SLA calculations \u2014 how to combine SLAs?", "b": "For services in SERIES (both must work): multiply SLAs.\nExample: App (99.9%) + Database (99.99%) = 99.9% \u00d7 99.99% = 99.89%\nFor services in PARALLEL (either can work): higher SLA.\nAdding redundancy INCREASES the effective SLA significantly."}, {"f": "What is Azure Lighthouse?", "b": "Enables Managed Service Providers (MSPs) to manage multiple customer Azure tenants from a single control plane.\nUses delegated resource management.\nCustomers grant MSP access without sharing credentials.\nMSP can view and manage across all customer tenants."}];
+var GLOSS=[{"t": "Azure Active Directory (Entra ID)", "c": "Identity", "d": "Microsoft's cloud-based IAM service. Handles authentication (who you are) and authorization (what you can do). Uses OAuth 2.0, OpenID Connect, SAML 2.0. Supports SSO, MFA, Conditional Access."}, {"t": "Application Gateway", "c": "Networking", "d": "Layer-7 load balancer for HTTP/HTTPS traffic. Routes by URL path, hostname, or cookies. Optional Web Application Firewall (WAF). Supports SSL termination and cookie-based session affinity."}, {"t": "ARM Template", "c": "Management", "d": "Declarative JSON file defining Azure resources. Idempotent \u2014 safe to deploy multiple times. Forms the basis of Infrastructure as Code (IaC) on Azure. Bicep compiles to ARM JSON."}, {"t": "Availability Set", "c": "Compute", "d": "Groups VMs across Fault Domains (separate power/network racks) and Update Domains (sequential maintenance windows). Achieves 99.95% SLA. Used within a single datacenter \u2014 not zone-redundant."}, {"t": "Availability Zone", "c": "Infrastructure", "d": "Physically separate datacenter(s) within one Azure region with independent power, cooling, and networking. Minimum 3 per enabled region. Deploying across AZs achieves 99.99% SLA."}, {"t": "Azure Advisor", "c": "Management", "d": "Free service providing personalized recommendations for Cost, Security, Reliability, Operational Excellence, and Performance based on your actual Azure usage and configuration."}, {"t": "Azure Arc", "c": "Management", "d": "Extends Azure management (ARM, RBAC, Policy, Monitor, Defender) to on-premises servers, Kubernetes clusters, and SQL Server running outside Azure \u2014 enabling consistent governance everywhere."}, {"t": "Azure Automation", "c": "Management", "d": "Cloud-based automation service. Supports PowerShell/Python runbooks, Desired State Configuration (DSC) for VM config management, Update Management for OS patching, and Inventory tracking."}, {"t": "Azure Backup", "c": "Storage", "d": "Cloud-native backup service. Stores backups in Recovery Services Vault. Supports: Azure VMs, SQL Server in VMs, Azure Files, Azure Blobs, SAP HANA, and on-premises servers via MARS agent."}, {"t": "Azure Bastion", "c": "Networking", "d": "Secure browser-based RDP/SSH access to Azure VMs over TLS. VMs don't need public IP addresses or open RDP/SSH ports \u2014 reducing attack surface significantly."}, {"t": "Azure Batch", "c": "Compute", "d": "Cloud-scale HPC and parallel job service. Manages a pool of VMs, queues work items, and auto-scales compute. Used for rendering, simulations, genomics, and other parallel computations."}, {"t": "Azure Bicep", "c": "Management", "d": "Microsoft's preferred Infrastructure as Code language for Azure. Simpler and cleaner syntax than ARM JSON. Type-safe, modular, and compiles to ARM JSON. Full support in VS Code."}, {"t": "Azure Blueprints", "c": "Governance", "d": "Packages policies, RBAC assignments, resource groups, and ARM templates into a reusable, versioned blueprint. Assign to subscriptions to enforce organizational standards and governance consistently."}, {"t": "Azure Bot Service", "c": "AI", "d": "Managed platform for building, deploying, and managing intelligent chatbots. Uses Bot Framework SDK. Integrates with Cognitive Services for NLP. Deploys to Teams, Slack, Facebook, and web channels."}, {"t": "Azure CDN", "c": "Networking", "d": "Content Delivery Network with 120+ global edge Points of Presence. Caches static content (images, CSS, JS, video) close to users to reduce latency and origin server load."}, {"t": "Azure Cognitive Services", "c": "AI", "d": "Collection of pre-built AI APIs and SDKs. Categories: Vision (Computer Vision, Face), Speech (STT, TTS, Translation), Language (NLP, QnA, Sentiment), Decision (Personalizer, Anomaly Detector)."}, {"t": "Azure Cosmos DB", "c": "Database", "d": "Globally distributed, multi-model NoSQL database. APIs: SQL, MongoDB, Cassandra, Gremlin, Table. Multi-region writes. 99.999% SLA. Tunable consistency from Strong to Eventual."}, {"t": "Azure Data Factory", "c": "Analytics", "d": "Managed ETL/ELT service with 90+ connectors. Build visual or code-based pipelines to ingest, transform, and load data from any source to any destination for analytics and ML."}, {"t": "Azure Databricks", "c": "Analytics", "d": "Apache Spark-based analytics platform. Collaborative notebooks, Delta Lake (ACID transactions), MLflow (ML lifecycle), and Unity Catalog (data governance). Supports Python, Scala, R, SQL."}, {"t": "Azure DDoS Protection", "c": "Security", "d": "Two tiers: Basic (free, always on, protects Azure platform) and Standard (per-VNet paid, adaptive tuning, attack analytics, mitigation reports, cost protection guarantee, 24/7 DDoS Rapid Response)."}, {"t": "Azure DevOps", "c": "Management", "d": "Complete DevOps platform: Boards (Agile work tracking), Repos (Git), Pipelines (CI/CD), Test Plans (test management), Artifacts (package management). Supports any language, any cloud."}, {"t": "Azure DNS", "c": "Networking", "d": "Hosts your DNS zones on Azure's global Anycast network. Supports A, AAAA, CNAME, MX, NS, SOA, SRV, TXT records. Same ultra-reliable infrastructure used by Microsoft itself."}, {"t": "Azure Event Grid", "c": "Integration", "d": "Serverless pub/sub event routing. Routes events from sources (Blob Storage, Event Hubs, custom apps) to handlers (Azure Functions, Logic Apps, webhooks). Pay per event, near-zero latency."}, {"t": "Azure Event Hubs", "c": "Integration", "d": "Big data streaming platform. Ingests millions of events per second. Kafka-compatible. Captures to Blob Storage or Data Lake. Used for telemetry, click-stream analytics, and ML data pipelines."}, {"t": "Azure ExpressRoute", "c": "Networking", "d": "Private dedicated circuit to Azure via a connectivity provider. Bypasses the public internet completely. Provides consistent, reliable low-latency connectivity. Used by banks, hospitals, large enterprises."}, {"t": "Azure Files", "c": "Storage", "d": "Fully managed cloud file shares. Accessible via SMB 3.0 and NFS 4.1. Mountable by Windows, Linux, and macOS simultaneously. Supports AD authentication. Used with Azure File Sync."}, {"t": "Azure Firewall", "c": "Networking", "d": "Managed, stateful firewall-as-a-service. Layer 4 (TCP/UDP) and Layer 7 (FQDN, URL). Built-in HA and auto-scaling. Supports Threat Intelligence, DNAT, network/app rules. Central policy enforcement."}, {"t": "Azure Front Door", "c": "Networking", "d": "Global Layer-7 HTTP load balancer and CDN. Routes traffic globally using Anycast. Features: WAF, URL-based routing, SSL offload, split-TCP acceleration, custom domains."}, {"t": "Azure Functions", "c": "Compute", "d": "Serverless compute platform (FaaS). Write event-triggered code. Triggers: HTTP, Timer, Blob, Queue, Event Hub, Service Bus. Consumption plan scales to zero, 1M free executions/month."}, {"t": "Azure IoT Hub", "c": "IoT", "d": "Managed service for bidirectional IoT communication. Handles device-to-cloud telemetry, cloud-to-device commands, device registry, provisioning (DPS), and security at billions-of-devices scale."}, {"t": "Azure Key Vault", "c": "Security", "d": "Secure store for secrets (passwords, keys, connection strings), encryption keys (for data-at-rest), and TLS/SSL certificates. HSM-backed. Full audit logging. Use with Managed Identities."}, {"t": "Azure Kubernetes Service", "c": "Compute", "d": "Managed Kubernetes container orchestration. FREE control plane (Microsoft manages). You pay for worker nodes. Features: auto-scaling, rolling updates, self-healing, ingress, RBAC, Azure Monitor integration."}, {"t": "Azure Load Balancer", "c": "Networking", "d": "Layer-4 (TCP/UDP) load balancer. Distributes inbound traffic across backend VMs using hash-based algorithm. Supports internal (private) and external (public) load balancers. Free SKU and Standard SKU."}, {"t": "Azure Machine Learning", "c": "AI", "d": "End-to-end MLOps platform. Features: AutoML, drag-and-drop designer, Python SDK, model registry, deployment to AKS/ACI/endpoints, data drift monitoring, experiment tracking."}, {"t": "Azure Monitor", "c": "Management", "d": "Central observability platform. Collects Metrics and Logs from all Azure resources. Features: Alerts, Log Analytics (KQL), Application Insights (APM), Dashboards, Workbooks, VM Insights."}, {"t": "Azure OpenAI Service", "c": "AI", "d": "Enterprise access to OpenAI models (GPT-4, DALL-E, Whisper, Embeddings) within Azure's secure infrastructure. Azure AD auth, private VNet support, content filtering, GDPR/HIPAA compliance."}, {"t": "Azure Policy", "c": "Governance", "d": "Enforce organizational compliance rules. Define policy definitions with effects: Deny, Audit, Append, DeployIfNotExists, Modify. Group into Initiatives. Apply to management groups, subscriptions, or resource groups."}, {"t": "Azure Private Link", "c": "Networking", "d": "Connects your VNet privately to Azure PaaS services using private endpoints with private IP addresses. Traffic stays on Microsoft's backbone \u2014 never crosses the public internet."}, {"t": "Azure Service Bus", "c": "Integration", "d": "Enterprise messaging broker. Supports queues (point-to-point FIFO) and topics (publish-subscribe). Features: guaranteed delivery, dead-letter queues, sessions, duplicate detection, transactions."}, {"t": "Azure Service Health", "c": "Management", "d": "Personalized health dashboard for your Azure resources. Shows: active service issues, planned maintenance, health advisories, RCA reports. Personalized to your subscriptions, regions, and services."}, {"t": "Azure Site Recovery", "c": "Management", "d": "Disaster recovery service. Continuously replicates VMs, physical servers, and workloads to Azure or a secondary region. Enables failover and failback with configurable RTO/RPO targets."}, {"t": "Azure SQL Database", "c": "Database", "d": "Fully managed PaaS relational database based on SQL Server. Microsoft manages OS, patching, HA, backups. DTU or vCore purchasing. Supports serverless tier, elastic pools, and geo-replication."}, {"t": "Azure SQL Managed Instance", "c": "Database", "d": "Near 100% SQL Server compatibility as a managed service. Supports: SQL Server Agent, cross-database queries, linked servers, CLR, Service Broker. Ideal for lift-and-shift migrations from SQL Server."}, {"t": "Azure Storage Account", "c": "Storage", "d": "Fundamental storage resource providing access to Blob, File, Queue, Table, and Disk storage. StorageV2 (General Purpose v2) is the standard type supporting all services and all access tiers."}, {"t": "Azure Synapse Analytics", "c": "Analytics", "d": "Integrated analytics service combining: SQL Pools (MPP data warehouse), Spark Pools (big data), Data Integration (ADF-based pipelines), Synapse Link (operational analytics), Power BI integration."}, {"t": "Azure Traffic Manager", "c": "Networking", "d": "DNS-based global traffic load balancer. Routes users to the best endpoint based on routing policies: Performance, Weighted, Priority, Geographic, MultiValue, or Subnet. Health probes detect failures."}, {"t": "Azure Virtual Machine", "c": "Compute", "d": "IaaS compute \u2014 you manage OS, applications, and configuration; Azure manages hardware, network, and hypervisor. Supports Windows and Linux. Choose from hundreds of sizes (B, D, E, F, M, N series)."}, {"t": "Azure Virtual Network", "c": "Networking", "d": "Isolated private network in Azure. You define: IP address space (CIDR), subnets, route tables, NSGs, and service endpoints. Foundation for all Azure networking. Cannot span regions (use VNet Peering)."}, {"t": "Azure VPN Gateway", "c": "Networking", "d": "Creates encrypted IPsec/IKE tunnels over public internet. Types: Site-to-Site (branch to Azure), Point-to-Site (individual to Azure), VNet-to-VNet. Up to 10 Gbps with VpnGw5 SKU."}, {"t": "Conditional Access", "c": "Security", "d": "Azure AD's access policy engine. Apply conditions (user, device, location, app, risk level) to grant access, block access, or require MFA. Requires Azure AD P1 or higher license."}, {"t": "Fault Domain", "c": "Infrastructure", "d": "A group of hardware in an Azure datacenter that shares a common power source and network switch. Availability Sets spread VMs across Fault Domains (typically 2-3) to prevent single hardware failure outages."}, {"t": "Hybrid Benefit", "c": "Pricing", "d": "Azure Hybrid Benefit lets you use existing Windows Server and SQL Server licenses with Software Assurance on Azure. Saves up to 40% vs standard pricing by paying only the base compute rate."}, {"t": "Managed Identity", "c": "Security", "d": "Azure AD identity automatically created for an Azure resource (VM, App Service, Functions, etc.). No passwords or secrets to manage in code. Azure handles token rotation. System-assigned or user-assigned."}, {"t": "Management Group", "c": "Governance", "d": "Container for organizing multiple Azure subscriptions. Policies and RBAC applied to a management group cascade to all subscriptions and resources within it. Up to 6 levels of nesting."}, {"t": "NSG (Network Security Group)", "c": "Networking", "d": "Stateful firewall for Azure resources. Contains inbound and outbound rules based on source/dest IP, port, and protocol. Each rule has a priority (100-4096; lower = higher priority). Applied to subnets or NICs."}, {"t": "RBAC (Role-Based Access Control)", "c": "Security", "d": "Granular access management using role assignments. Components: 1) Security Principal (user, group, app), 2) Role Definition (Owner, Contributor, Reader, custom), 3) Scope (resource, RG, subscription, MG)."}, {"t": "Recovery Services Vault", "c": "Storage", "d": "Storage entity for Azure Backup and Azure Site Recovery. Contains backup items, recovery points, and backup policies. Configurable redundancy (LRS or GRS). Central management for all backup/DR."}, {"t": "Reserved Instance", "c": "Pricing", "d": "Commitment to use a specific VM type in a specific region for 1 or 3 years. Savings: 1-year ~40%, 3-year ~72% vs pay-as-you-go. Best for predictable, stable production workloads."}, {"t": "Resource Group", "c": "Management", "d": "Logical container for related Azure resources that share the same lifecycle. All resources must be in exactly one resource group. Delete the group to delete all resources in it. Apply RBAC and tags at RG level."}, {"t": "Resource Lock", "c": "Governance", "d": "Prevents accidental deletion or modification. Types: ReadOnly (no changes or deletion) and Delete (no deletion; modifications allowed). Overrides RBAC \u2014 even Owners cannot bypass locks."}, {"t": "Secure Score", "c": "Security", "d": "Numerical representation of your security posture in Microsoft Defender for Cloud. Increases as you implement security recommendations. Score = points earned / total possible points \u00d7 100."}, {"t": "Service Principal", "c": "Security", "d": "Non-human identity for apps, automation scripts, or services to authenticate to Azure. Created from an App Registration in Azure AD. Has Client ID + Client Secret or Certificate. Assign RBAC roles to control access."}, {"t": "Sovereign Cloud", "c": "Compliance", "d": "Physically isolated Azure environments for specific regulatory requirements. Azure Government: US federal/state/local government (FedRAMP, DoD IL, ITAR). Azure China: operated by 21Vianet per Chinese law."}, {"t": "Subscription", "c": "Management", "d": "Logical container for Azure resources. Serves as both a billing boundary (costs tracked per subscription) and an access control boundary (RBAC applied per subscription). One tenant can have multiple subscriptions."}, {"t": "Update Domain", "c": "Infrastructure", "d": "A group of VMs that can be updated and rebooted at the same time during planned maintenance. Availability Sets spread VMs across update domains (default 5) so only one UD is updated at a time."}, {"t": "VNet Peering", "c": "Networking", "d": "Connects two Azure VNets using Microsoft's backbone network (not public internet). Works within a region (VNet peering) or across regions (global VNet peering). Low latency, high bandwidth. Non-transitive."}, {"t": "Zero Trust", "c": "Security", "d": "Security model based on 3 principles: 1) Verify explicitly \u2014 always authenticate based on all signals. 2) Use least privilege \u2014 limit access with JIT/JEA. 3) Assume breach \u2014 minimize blast radius, encrypt, monitor."}];
+var TOPICS=[{"id": "t1", "icon": "\u2601\ufe0f", "title": "Cloud Concepts", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Cloud computing delivers IT resources over the internet with pay-as-you-go pricing. Understanding service models, deployment models, and core benefits is essential for AZ-900.</p>\n<h4>Service Models</h4>\n<table class='tp-table'>\n<tr><th>Model</th><th>You Manage</th><th>Azure Manages</th><th>Example</th></tr>\n<tr><td><span class='tag tag-red'>IaaS</span></td><td>OS, Apps, Data</td><td>Hardware, Network, Hypervisor</td><td>Azure VMs</td></tr>\n<tr><td><span class='tag tag-amber'>PaaS</span></td><td>Apps, Data</td><td>OS, Runtime, Infra</td><td>App Service, SQL DB</td></tr>\n<tr><td><span class='tag tag-green'>SaaS</span></td><td>Data, Users</td><td>Everything</td><td>Microsoft 365</td></tr>\n</table>\n<h4>Deployment Models</h4>\n<div class='tp-grid3'>\n<div class='tp-card'><div class='tc-icon'>\ud83c\udfe2</div><div class='tc-name'>Public Cloud</div><div class='tc-desc'>Shared infrastructure managed by provider. Most services, lowest cost.</div></div>\n<div class='tp-card'><div class='tc-icon'>\ud83d\udd12</div><div class='tc-name'>Private Cloud</div><div class='tc-desc'>Exclusive to one org. Maximum control, higher cost, regulatory compliance.</div></div>\n<div class='tp-card'><div class='tc-icon'>\ud83d\udd04</div><div class='tc-name'>Hybrid Cloud</div><div class='tc-desc'>Combines on-premises with public cloud. Workloads move between environments.</div></div>\n</div>\n<h4>Key Benefits</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>Elasticity</span>Auto-scale up when demand rises, down when it drops. Optimizes cost automatically.</div>\n<div class='tp-item'><span class='ti-key'>Agility</span>Provision resources in minutes, not months. Quickly adapt to changing business needs.</div>\n<div class='tp-item'><span class='ti-key'>Geo-distribution</span>Deploy globally in minutes. Users get low latency from nearby datacenters.</div>\n<div class='tp-item'><span class='ti-key'>CapEx \u2192 OpEx</span>Replace large upfront hardware investments with predictable monthly operational costs.</div>\n<div class='tp-item'><span class='ti-key'>Economies of scale</span>Providers buy at massive volume; you benefit from lower per-unit costs.</div>\n</div>\n<h4>Shared Responsibility Model</h4>\n<table class='tp-table'>\n<tr><th>Responsibility</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>\n<tr><td>Physical security</td><td>\u2601\ufe0f Azure</td><td>\u2601\ufe0f Azure</td><td>\u2601\ufe0f Azure</td></tr>\n<tr><td>Network controls</td><td>Shared</td><td>\u2601\ufe0f Azure</td><td>\u2601\ufe0f Azure</td></tr>\n<tr><td>OS / Runtime</td><td>\ud83d\udc64 You</td><td>\u2601\ufe0f Azure</td><td>\u2601\ufe0f Azure</td></tr>\n<tr><td>Applications</td><td>\ud83d\udc64 You</td><td>\ud83d\udc64 You</td><td>\u2601\ufe0f Azure</td></tr>\n<tr><td>Data & Identity</td><td>\ud83d\udc64 You</td><td>\ud83d\udc64 You</td><td>\ud83d\udc64 You</td></tr>\n</table>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> Physical security is ALWAYS the cloud provider's responsibility. Data and identity are ALWAYS the customer's responsibility. The middle layers vary by service model.</div>\n</div>\n"}, {"id": "t2", "icon": "\u2699\ufe0f", "title": "Compute Services", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Azure offers a spectrum of compute options from full VM control (IaaS) to completely managed serverless functions (FaaS). Choose based on control vs. management tradeoff.</p>\n<h4>Compute Service Comparison</h4>\n<table class='tp-table'>\n<tr><th>Service</th><th>Model</th><th>Best For</th><th>You Manage</th></tr>\n<tr><td>Virtual Machines</td><td><span class='tag tag-red'>IaaS</span></td><td>Lift-and-shift, full OS control</td><td>OS, patches, apps</td></tr>\n<tr><td>App Service</td><td><span class='tag tag-amber'>PaaS</span></td><td>Web apps, APIs, mobile backends</td><td>App code only</td></tr>\n<tr><td>Azure Functions</td><td><span class='tag tag-green'>Serverless</span></td><td>Event-driven, short tasks</td><td>Code only</td></tr>\n<tr><td>AKS</td><td><span class='tag tag-amber'>PaaS</span></td><td>Container orchestration at scale</td><td>Worker nodes</td></tr>\n<tr><td>ACI</td><td><span class='tag tag-green'>Serverless</span></td><td>Quick isolated containers</td><td>Nothing</td></tr>\n<tr><td>Azure Batch</td><td><span class='tag tag-amber'>PaaS</span></td><td>HPC / parallel jobs</td><td>Application code</td></tr>\n</table>\n<h4>Scaling Concepts</h4>\n<div class='tp-grid2'>\n<div class='tp-card'><div class='tc-name'>\u2b06\ufe0f Scale Up (Vertical)</div><div class='tc-desc'>Increase size of existing resource. E.g., upgrade VM from 4 vCPU to 8 vCPU. Has limits. May require downtime.</div></div>\n<div class='tp-card'><div class='tc-name'>\u2194\ufe0f Scale Out (Horizontal)</div><div class='tc-desc'>Add more instances of the same resource. Preferred for availability. VM Scale Sets do this automatically.</div></div>\n</div>\n<h4>VM Scale Sets vs Availability Sets</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>VM Scale Sets</span>Auto-scaling group of IDENTICAL VMs. Scales out/in automatically. Integrated load balancer. Up to 1,000 VMs.</div>\n<div class='tp-item'><span class='ti-key'>Availability Sets</span>Group of VMs spread across Fault Domains (separate hardware) and Update Domains (sequential maintenance). Fixed set \u2014 no auto-scaling. Achieves 99.95% SLA.</div>\n</div>\n<h4>Azure Functions Triggers</h4>\n<div class='tp-chips'>\n<span class='chip'>HTTP Request</span><span class='chip'>Timer Schedule</span><span class='chip'>Blob Storage</span><span class='chip'>Queue Message</span><span class='chip'>Event Hub</span><span class='chip'>Service Bus</span><span class='chip'>Cosmos DB</span>\n</div>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> AKS control plane is FREE \u2014 you only pay for worker nodes. Azure Functions Consumption plan includes 1 million free executions per month and scales to zero.</div>\n</div>\n"}, {"id": "t3", "icon": "\ud83d\udcbe", "title": "Storage Services", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Azure Storage provides scalable, durable cloud storage. Understanding the storage types, access tiers, and redundancy options is key for the AZ-900 exam.</p>\n<h4>Azure Storage Services</h4>\n<table class='tp-table'>\n<tr><th>Service</th><th>Type</th><th>Protocol</th><th>Best For</th></tr>\n<tr><td>Blob Storage</td><td>Object</td><td>HTTPS/REST</td><td>Images, videos, backups, unstructured data</td></tr>\n<tr><td>Azure Files</td><td>File Share</td><td>SMB 3.0, NFS 4.1</td><td>Lift-and-shift file servers, shared drives</td></tr>\n<tr><td>Queue Storage</td><td>Message</td><td>HTTPS/REST</td><td>Async messaging, decoupling components</td></tr>\n<tr><td>Table Storage</td><td>NoSQL K-V</td><td>HTTPS/REST</td><td>Logs, user data, schema-less semi-structured data</td></tr>\n<tr><td>Disk Storage</td><td>Block</td><td>iSCSI (via VMs)</td><td>VM OS and data disks</td></tr>\n</table>\n<h4>Blob Storage Access Tiers</h4>\n<table class='tp-table'>\n<tr><th>Tier</th><th>Access Frequency</th><th>Storage Cost</th><th>Retrieval Cost</th><th>Min Retention</th></tr>\n<tr><td><span class='tag tag-amber'>Hot</span></td><td>Frequent (daily)</td><td>Highest</td><td>Lowest</td><td>None</td></tr>\n<tr><td><span class='tag tag-blue'>Cool</span></td><td>Infrequent (monthly)</td><td>Lower</td><td>Higher</td><td>30 days</td></tr>\n<tr><td><span class='tag tag-red'>Archive</span></td><td>Rare (yearly)</td><td>Lowest</td><td>Highest</td><td>180 days</td></tr>\n</table>\n<h4>Redundancy Options</h4>\n<table class='tp-table'>\n<tr><th>Option</th><th>Copies</th><th>Location</th><th>Protects Against</th></tr>\n<tr><td>LRS</td><td>3</td><td>1 datacenter</td><td>Drive/server failure</td></tr>\n<tr><td>ZRS</td><td>3</td><td>3 AZs in 1 region</td><td>Datacenter failure</td></tr>\n<tr><td>GRS</td><td>6</td><td>2 regions (LRS each)</td><td>Regional disaster</td></tr>\n<tr><td>GZRS</td><td>6</td><td>3 AZs + paired region</td><td>Zone failure + regional disaster</td></tr>\n</table>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> Archive tier data takes HOURS to rehydrate (not instant). Azure File Sync extends on-premises Windows Server file shares to Azure Files with \"cloud tiering\" \u2014 hot files stay local, cold files in cloud.</div>\n</div>\n"}, {"id": "t4", "icon": "\ud83c\udf10", "title": "Networking", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Azure networking connects your resources securely. Understanding the difference between services \u2014 especially load balancers, VPN vs ExpressRoute, and CDN vs Front Door \u2014 is critical for AZ-900.</p>\n<h4>Core Networking Services</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>VNet</span>Azure's isolated private network. Define IP ranges, subnets, route tables, NSGs. Foundation of all Azure networking.</div>\n<div class='tp-item'><span class='ti-key'>NSG</span>Stateful firewall rules (Layer 4) based on IP/port/protocol. Applied to subnets or NICs. Inbound + outbound rules with priority (lower = higher priority).</div>\n<div class='tp-item'><span class='ti-key'>Azure Firewall</span>Managed stateful firewall (Layer 4/7). FQDN filtering, Threat Intelligence. Central policy across all VNets. Costs more than NSG.</div>\n</div>\n<h4>Load Balancing Services</h4>\n<table class='tp-table'>\n<tr><th>Service</th><th>Layer</th><th>Scope</th><th>Features</th></tr>\n<tr><td>Load Balancer</td><td>L4 TCP/UDP</td><td>Regional</td><td>Simple distribution, health probes</td></tr>\n<tr><td>Application Gateway</td><td>L7 HTTP/S</td><td>Regional</td><td>URL routing, WAF, SSL termination, affinity</td></tr>\n<tr><td>Front Door</td><td>L7 HTTP/S</td><td>Global</td><td>Global routing, CDN, WAF, Anycast, split-TCP</td></tr>\n<tr><td>Traffic Manager</td><td>DNS</td><td>Global</td><td>DNS-based routing, Performance/Geographic policies</td></tr>\n</table>\n<h4>Hybrid Connectivity</h4>\n<div class='tp-grid2'>\n<div class='tp-card'><div class='tc-name'>\ud83d\udd10 VPN Gateway</div><div class='tc-desc'>Encrypted IPsec/IKE tunnel over public internet. Types: S2S (branch), P2S (remote users), VNet-to-VNet. Cheaper, variable latency.</div></div>\n<div class='tp-card'><div class='tc-name'>\ud83d\udd0c ExpressRoute</div><div class='tc-desc'>Private dedicated circuit via connectivity provider. Bypasses public internet. Lower latency, consistent, higher cost. Used by banks, hospitals.</div></div>\n</div>\n<h4>Content & DNS Services</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>Azure CDN</span>Caches static assets at 120+ global edge PoPs. Reduces origin load and latency. Integrates with Blob Storage.</div>\n<div class='tp-item'><span class='ti-key'>Azure DNS</span>Hosts your DNS zones on Azure's Anycast network. Same ultra-reliable infrastructure as Microsoft itself.</div>\n<div class='tp-item'><span class='ti-key'>Private Endpoint</span>Assigns PaaS service (Storage, SQL, etc.) a private IP in your VNet. Traffic never crosses public internet.</div>\n</div>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> Load Balancer = Layer 4 (TCP/UDP). Application Gateway = Layer 7 (HTTP). VPN Gateway = encrypted internet. ExpressRoute = private, bypasses internet. These distinctions appear frequently in AZ-900.</div>\n</div>\n"}, {"id": "t5", "icon": "\ud83d\uddc4\ufe0f", "title": "Databases & Analytics", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Azure provides managed relational and NoSQL databases, plus analytics services. Understanding which service fits which scenario is key for AZ-900.</p>\n<h4>Database Service Comparison</h4>\n<table class='tp-table'>\n<tr><th>Service</th><th>Type</th><th>Best For</th><th>Model</th></tr>\n<tr><td>Azure SQL Database</td><td>Relational (SQL Server)</td><td>New cloud-native apps</td><td>PaaS</td></tr>\n<tr><td>SQL Managed Instance</td><td>Relational (SQL Server)</td><td>Lift-and-shift SQL Server</td><td>PaaS</td></tr>\n<tr><td>Cosmos DB</td><td>NoSQL multi-model</td><td>Global apps, low latency</td><td>PaaS</td></tr>\n<tr><td>Azure Cache for Redis</td><td>In-memory</td><td>Caching, sessions, pub/sub</td><td>PaaS</td></tr>\n<tr><td>Azure DB for PostgreSQL</td><td>Relational (PostgreSQL)</td><td>Open-source SQL workloads</td><td>PaaS</td></tr>\n</table>\n<h4>SQL Database vs SQL Managed Instance</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>Azure SQL Database</span>Best for new cloud apps. Serverless tier available. Elastic pools for multi-tenant SaaS. Hyperscale up to 100TB.</div>\n<div class='tp-item'><span class='ti-key'>SQL Managed Instance</span>Near 100% SQL Server compatibility. Has features DB lacks: SQL Agent, linked servers, CLR, cross-database queries, Service Broker. Use for lift-and-shift migrations.</div>\n</div>\n<h4>Cosmos DB APIs</h4>\n<div class='tp-chips'>\n<span class='chip'>Core (SQL)</span><span class='chip'>MongoDB</span><span class='chip'>Cassandra</span><span class='chip'>Gremlin (Graph)</span><span class='chip'>Table</span>\n</div>\n<h4>Analytics Services</h4>\n<table class='tp-table'>\n<tr><th>Service</th><th>Purpose</th></tr>\n<tr><td>Azure Synapse Analytics</td><td>Unified: SQL data warehouse + Spark + data integration + Power BI</td></tr>\n<tr><td>Azure Databricks</td><td>Apache Spark analytics, Delta Lake, collaborative ML notebooks</td></tr>\n<tr><td>Azure Stream Analytics</td><td>Real-time SQL analytics on streaming data (IoT, events)</td></tr>\n<tr><td>Azure Data Factory</td><td>ETL/ELT data pipelines with 90+ connectors</td></tr>\n</table>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> SQL Managed Instance is the choice for \"lift-and-shift SQL Server migration\" because of near 100% compatibility. Cosmos DB is the answer for \"globally distributed NoSQL with multiple consistency levels.\"</div>\n</div>\n"}, {"id": "t6", "icon": "\ud83e\udd16", "title": "AI & IoT Services", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Azure provides AI services from pre-built APIs (no ML expertise needed) to full ML platforms. IoT services handle device connectivity at scale.</p>\n<h4>AI Services</h4>\n<table class='tp-table'>\n<tr><th>Service</th><th>What It Does</th><th>Expertise Needed</th></tr>\n<tr><td>Cognitive Services</td><td>Pre-built AI APIs: Vision, Speech, Language, Decision</td><td>None \u2014 just call the REST API</td></tr>\n<tr><td>Azure OpenAI Service</td><td>GPT-4, DALL-E, Whisper with Azure security & compliance</td><td>Prompt engineering</td></tr>\n<tr><td>Azure Machine Learning</td><td>Full MLOps: build, train, deploy, monitor ML models</td><td>ML/data science skills</td></tr>\n<tr><td>Azure Bot Service</td><td>Build and deploy conversational AI bots</td><td>Bot Framework SDK</td></tr>\n</table>\n<h4>Cognitive Services Categories</h4>\n<div class='tp-grid2'>\n<div class='tp-card'><div class='tc-name'>\ud83d\udc41\ufe0f Vision</div><div class='tc-desc'>Computer Vision (OCR, image analysis), Face API, Form Recognizer (document extraction)</div></div>\n<div class='tp-card'><div class='tc-name'>\ud83c\udfa4 Speech</div><div class='tc-desc'>Speech-to-Text, Text-to-Speech, Speech Translation, Speaker Recognition</div></div>\n<div class='tp-card'><div class='tc-name'>\ud83d\udcdd Language</div><div class='tc-desc'>Text Analytics (sentiment, NER), Translator, Question Answering, Conversational Language Understanding</div></div>\n<div class='tp-card'><div class='tc-name'>\ud83e\udde0 Decision</div><div class='tc-desc'>Personalizer (RL-based recommendations), Anomaly Detector, Content Moderator</div></div>\n</div>\n<h4>IoT Services</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>IoT Hub</span>PaaS \u2014 bidirectional device\u2194cloud communication. Device registry, telemetry, C2D commands, provisioning. Build custom solutions.</div>\n<div class='tp-item'><span class='ti-key'>IoT Central</span>SaaS \u2014 no-code IoT application platform. Ready-made dashboards, device templates, rules, analytics. No infrastructure coding.</div>\n<div class='tp-item'><span class='ti-key'>Azure Sphere</span>End-to-end IoT security: certified MCU chip + Azure Sphere OS + Security Service (certificate management, updates).</div>\n</div>\n<h4>Messaging & Streaming for IoT/Events</h4>\n<table class='tp-table'>\n<tr><th>Service</th><th>Type</th><th>Best For</th></tr>\n<tr><td>Event Grid</td><td>Event routing (pub/sub)</td><td>React to events in near real-time</td></tr>\n<tr><td>Service Bus</td><td>Enterprise messaging</td><td>Reliable ordered messages, transactions</td></tr>\n<tr><td>Event Hubs</td><td>Big data streaming</td><td>Millions of events/sec, telemetry, Kafka</td></tr>\n</table>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> Event Grid = event routing (pub/sub, near real-time reactions). Service Bus = guaranteed reliable messaging with FIFO. Event Hubs = big data streaming pipeline for millions of events/second.</div>\n</div>\n"}, {"id": "t7", "icon": "\ud83d\udd10", "title": "Security & Identity", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Security is the largest domain in AZ-900. Understand Azure AD, the defense-in-depth approach, key security services, and the Zero Trust model.</p>\n<h4>Azure AD (Microsoft Entra ID) Key Features</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>SSO</span>Single Sign-On to thousands of apps (Microsoft and third-party) using one identity.</div>\n<div class='tp-item'><span class='ti-key'>MFA</span>Multi-Factor Authentication. Reduces account compromise risk by 99.9%. Authenticator app, SMS, voice, OATH tokens.</div>\n<div class='tp-item'><span class='ti-key'>Conditional Access</span>Granular access policies based on user, device, location, app sensitivity, and risk level.</div>\n<div class='tp-item'><span class='ti-key'>B2B / B2C</span>B2B: invite partner users to your tenant. B2C: customer identity management with social login.</div>\n</div>\n<h4>Identity Types in Azure</h4>\n<table class='tp-table'>\n<tr><th>Type</th><th>Who/What</th><th>Use Case</th></tr>\n<tr><td>User</td><td>Human (employee, guest)</td><td>Daily work, admin tasks</td></tr>\n<tr><td>Service Principal</td><td>Application/service identity</td><td>App-to-Azure authentication, automation</td></tr>\n<tr><td>Managed Identity</td><td>Azure resource identity (auto)</td><td>Credential-free resource-to-resource auth</td></tr>\n<tr><td>Group</td><td>Collection of users/SPNs</td><td>Apply RBAC/policy to multiple principals</td></tr>\n</table>\n<h4>Security Services</h4>\n<div class='tp-list'>\n<div class='tp-item'><span class='ti-key'>Microsoft Defender for Cloud</span>CSPM (posture management) + CWPP (workload protection). Secure Score, recommendations, threat detection across Azure, AWS, GCP, on-prem.</div>\n<div class='tp-item'><span class='ti-key'>Microsoft Sentinel</span>Cloud-native SIEM + SOAR. Collects security data, detects threats via AI/ML, automates incident response with Logic Apps playbooks.</div>\n<div class='tp-item'><span class='ti-key'>Azure Key Vault</span>Secure store for secrets, keys, and certificates. HSM-backed. Full audit logging. Use with Managed Identities.</div>\n<div class='tp-item'><span class='ti-key'>Azure DDoS Protection</span>Basic (free, always on) vs Standard (paid, adaptive tuning, analytics, 24/7 DDoS Rapid Response).</div>\n</div>\n<h4>Zero Trust Principles</h4>\n<div class='tp-grid3'>\n<div class='tp-card'><div class='tc-icon'>\u2705</div><div class='tc-name'>Verify Explicitly</div><div class='tc-desc'>Always authenticate and authorize based on all available signals: identity, location, device, service, data</div></div>\n<div class='tp-card'><div class='tc-icon'>\ud83d\udd12</div><div class='tc-name'>Least Privilege</div><div class='tc-desc'>Limit user access with JIT/JEA. Risk-based adaptive policies. Protect data and productivity.</div></div>\n<div class='tp-card'><div class='tc-icon'>\ud83d\udee1\ufe0f</div><div class='tc-name'>Assume Breach</div><div class='tc-desc'>Minimize blast radius. Verify end-to-end encryption. Gain visibility through analytics.</div></div>\n</div>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> Managed Identities eliminate secrets in code \u2014 Azure handles the credential lifecycle automatically. Secure Score measures security posture (higher = better). Zero Trust = \"never trust, always verify.\"</div>\n</div>\n"}, {"id": "t8", "icon": "\ud83d\udcca", "title": "Governance, Compliance & Costs", "html": "\n<div class='tp-body'>\n<p class='tp-intro'>Governance, compliance, pricing, and support are the largest domain in AZ-900 (45-55%). Understand the management hierarchy, cost tools, SLAs, and support plans.</p>\n<h4>Azure Management Hierarchy</h4>\n<div class='tp-hierarchy'>\n<div class='th-level' style='background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.3)'>\ud83c\udfdb\ufe0f Tenant Root (Azure AD)</div>\n<div class='th-arrow'>\u2193</div>\n<div class='th-level' style='background:rgba(0,120,212,.12);border-color:rgba(0,120,212,.3)'>\ud83d\udcc1 Management Groups (nested, up to 6 levels)</div>\n<div class='th-arrow'>\u2193</div>\n<div class='th-level' style='background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3)'>\ud83d\udccb Subscriptions (billing + access control boundary)</div>\n<div class='th-arrow'>\u2193</div>\n<div class='th-level' style='background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3)'>\ud83d\udce6 Resource Groups (same lifecycle container)</div>\n<div class='th-arrow'>\u2193</div>\n<div class='th-level' style='background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.25)'>\u2699\ufe0f Resources (VMs, Storage, DBs, etc.)</div>\n</div>\n<p style='font-size:.75rem;color:#94a3b8;margin-top:6px'>Policies and RBAC applied at higher levels cascade DOWN to all children.</p>\n<h4>Cost Management Tools</h4>\n<table class='tp-table'>\n<tr><th>Tool</th><th>Use Case</th></tr>\n<tr><td>Pricing Calculator</td><td>Estimate costs BEFORE deploying \u2014 configure services, see estimated price</td></tr>\n<tr><td>TCO Calculator</td><td>Compare on-premises costs vs Azure \u2014 justify migration with savings analysis</td></tr>\n<tr><td>Cost Management</td><td>Monitor, analyze, and optimize EXISTING Azure spending with budgets and alerts</td></tr>\n<tr><td>Azure Advisor</td><td>Personalized recommendations including cost savings (right-size VMs, Reserved Instances)</td></tr>\n</table>\n<h4>Support Plans</h4>\n<table class='tp-table'>\n<tr><th>Plan</th><th>Cost</th><th>Technical Support</th><th>Critical Response</th></tr>\n<tr><td>Basic</td><td>Free</td><td>None (docs, forums)</td><td>N/A</td></tr>\n<tr><td>Developer</td><td>Paid</td><td>Business hours</td><td>&lt;4hr Sev B</td></tr>\n<tr><td>Standard</td><td>Paid</td><td>24/7</td><td>&lt;2hr Sev A</td></tr>\n<tr><td>Professional Direct</td><td>Paid</td><td>24/7 + proactive</td><td>&lt;1hr Sev A</td></tr>\n</table>\n<h4>Well-Architected Framework \u2014 5 Pillars</h4>\n<div class='tp-chips'>\n<span class='chip chip-p'>\ud83d\udee1\ufe0f Reliability</span>\n<span class='chip chip-r'>\ud83d\udd12 Security</span>\n<span class='chip chip-g'>\ud83d\udcb0 Cost Optimization</span>\n<span class='chip chip-b'>\u2699\ufe0f Operational Excellence</span>\n<span class='chip chip-a'>\u26a1 Performance Efficiency</span>\n</div>\n<div class='tp-tip'>\ud83d\udca1 <strong>Exam tip:</strong> Pricing Calculator = estimate costs BEFORE. TCO Calculator = migration savings. Cost Management = monitor EXISTING costs. These are three different tools with three different purposes.</div>\n</div>\n"}];
+var UI={"en": {"title": "AZURE RUSH", "sub": "AZ-900 \u00b7 EXAM SIMULATOR", "exam-mode": "EXAM MODE", "practice": "PRACTICE", "rush-mode": "RUSH MODE", "study": "STUDY", "exam-desc": "40 questions, 65 min, pass = 700/1000", "practice-desc": "Choose domain, no timer, full explanations", "rush-desc": "Click zones with correct answer! 30s each", "study-desc": "Topics, flashcards & glossary", "official": "OFFICIAL FORMAT", "by-domain": "BY DOMAIN", "speed": "SPEED GAME", "study-mode": "STUDY GUIDE", "questions": "questions", "best": "Best", "select-domain": "SELECT DOMAIN", "all-domains": "All Domains", "domain1": "Cloud Concepts", "domain2": "Core Azure Services", "domain3": "Management & Governance", "back": "\u2190 Back", "score": "Score", "quit": "Quit", "skip": "Skip", "next": "Next \u2192", "correct": "CORRECT!", "wrong": "WRONG", "time-up": "TIME'S UP", "pass": "PASSED \u2713", "fail": "KEEP STUDYING", "retry": "Retry", "menu": "Menu", "exam-complete": "EXAM COMPLETE", "total-q": "Total", "correct-lbl": "Correct", "wrong-lbl": "Wrong", "time-lbl": "Time", "review-wrong": "Questions to Review", "correct-ans": "Correct answer:", "topics": "TOPICS", "flashcards": "FLASHCARDS", "glossary": "GLOSSARY", "flip": "Tap to flip", "shuffle": "Shuffle", "known": "Know It \u2713", "unknown": "Review \u2717", "all-cards": "All Cards", "unknown-only": "Unknown Only", "search-gloss": "Search glossary...", "all": "All", "loading": "Loading...", "combo": "COMBO!", "streak": "Streak", "q-label": "QUESTION", "domain-label": "Domain"}, "fr": {"title": "AZURE RUSH", "sub": "AZ-900 \u00b7 SIMULATEUR D'EXAMEN", "exam-mode": "MODE EXAMEN", "practice": "ENTRA\u00ceNEMENT", "rush-mode": "MODE RUSH", "study": "\u00c9TUDE", "exam-desc": "40 questions, 65 min, r\u00e9ussite = 700/1000", "practice-desc": "Choisissez un domaine, sans minuterie, explications compl\u00e8tes", "rush-desc": "Cliquez la zone avec la bonne r\u00e9ponse ! 30s chaque", "study-desc": "Sujets, fiches & glossaire", "official": "FORMAT OFFICIEL", "by-domain": "PAR DOMAINE", "speed": "JEU RAPIDE", "study-mode": "GUIDE D'\u00c9TUDE", "questions": "questions", "best": "Meilleur", "select-domain": "CHOISIR UN DOMAINE", "all-domains": "Tous les domaines", "domain1": "Concepts Cloud", "domain2": "Services Azure Principaux", "domain3": "Gestion & Gouvernance", "back": "\u2190 Retour", "score": "Score", "quit": "Quitter", "skip": "Passer", "next": "Suivant \u2192", "correct": "CORRECT !", "wrong": "FAUX", "time-up": "TEMPS \u00c9COUL\u00c9", "pass": "R\u00c9USSI \u2713", "fail": "CONTINUEZ \u00c0 \u00c9TUDIER", "retry": "R\u00e9essayer", "menu": "Menu", "exam-complete": "EXAMEN TERMIN\u00c9", "total-q": "Total", "correct-lbl": "Correct", "wrong-lbl": "Faux", "time-lbl": "Temps", "review-wrong": "Questions \u00e0 r\u00e9viser", "correct-ans": "Bonne r\u00e9ponse :", "topics": "SUJETS", "flashcards": "FICHES", "glossary": "GLOSSAIRE", "flip": "Appuyez pour retourner", "shuffle": "M\u00e9langer", "known": "Je sais \u2713", "unknown": "\u00c0 revoir \u2717", "all-cards": "Toutes les fiches", "unknown-only": "Seulement \u00e0 revoir", "search-gloss": "Rechercher...", "all": "Tous", "loading": "Chargement...", "combo": "COMBO !", "streak": "S\u00e9rie", "q-label": "QUESTION", "domain-label": "Domaine"}, "nl": {"title": "AZURE RUSH", "sub": "AZ-900 \u00b7 EXAMEN SIMULATOR", "exam-mode": "EXAMENMODE", "practice": "OEFENEN", "rush-mode": "RUSH MODUS", "study": "STUDEREN", "exam-desc": "40 vragen, 65 min, geslaagd = 700/1000", "practice-desc": "Kies domein, geen timer, volledige uitleg", "rush-desc": "Klik de zone met het juiste antwoord! 30s elk", "study-desc": "Onderwerpen, leerkaarten & woordenlijst", "official": "OFFICIEEL FORMAAT", "by-domain": "PER DOMEIN", "speed": "SNELHEIDSSPEL", "study-mode": "STUDIEGIDS", "questions": "vragen", "best": "Beste", "select-domain": "KIES DOMEIN", "all-domains": "Alle domeinen", "domain1": "Cloudconcepten", "domain2": "Kern Azure-services", "domain3": "Beheer & Governance", "back": "\u2190 Terug", "score": "Score", "quit": "Afsluiten", "skip": "Overslaan", "next": "Volgende \u2192", "correct": "JUIST!", "wrong": "FOUT", "time-up": "TIJD OP", "pass": "GESLAAGD \u2713", "fail": "BLIJF STUDEREN", "retry": "Opnieuw", "menu": "Menu", "exam-complete": "EXAMEN VOLTOOID", "total-q": "Totaal", "correct-lbl": "Juist", "wrong-lbl": "Fout", "time-lbl": "Tijd", "review-wrong": "Vragen om te herhalen", "correct-ans": "Juist antwoord:", "topics": "ONDERWERPEN", "flashcards": "LEERKAARTEN", "glossary": "WOORDENLIJST", "flip": "Tik om te draaien", "shuffle": "Schudden", "known": "Weet ik \u2713", "unknown": "Nog leren \u2717", "all-cards": "Alle kaarten", "unknown-only": "Alleen onbekend", "search-gloss": "Zoek in woordenlijst...", "all": "Alle", "loading": "Laden...", "combo": "COMBO!", "streak": "Reeks", "q-label": "VRAAG", "domain-label": "Domein"}};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+var LANG='en',
+    G={mode:'',domain:0,qs:[],idx:0,score:0,ok:0,wr:0,streak:0,wrong:[],sec:0,tInt:null,ans:false},
+    R={qs:[],idx:0,score:0,ok:0,wr:0,streak:0,combo:0,locked:false,tInt:null,sec:30},
+    FC={data:[],idx:0,known:new Set(),unknownOnly:false,flipped:false},
+    GLOSS_FILTER='';
+
+// ─── UTILS ────────────────────────────────────────────────────────────────────
+function $(id){return document.getElementById(id)}
+function T(k){return(UI[LANG]||UI.en)[k]||k}
+function show(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.add('off'));
+  var s=$('s-'+id);if(s)s.classList.remove('off');
+}
+function feedback(txt,cls){
+  var el=$('fb');el.className='fb-t '+cls;el.textContent=txt;
+  void el.offsetWidth;el.className='fb-t '+cls;
+}
+function particles(x,y,ok){
+  for(var i=0;i<8;i++){
+    var p=document.createElement('div');p.className='pt';
+    var angle=(i/8)*Math.PI*2,speed=60+Math.random()*60;
+    p.style.cssText='width:6px;height:6px;position:fixed;top:'+y+'px;left:'+x+'px;background:'+(ok?'var(--gn)':'var(--rd)')+';border-radius:50%;pointer-events:none;z-index:100;--tx:'+Math.cos(angle)*speed+'px;--ty:'+Math.sin(angle)*speed+'px;--dur:'+(.6+Math.random()*.4)+'s;animation:ptf var(--dur) ease forwards';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1000);
+  }
+}
+function domName(d){return d===1?T('domain1'):d===2?T('domain2'):T('domain3')}
+function fmt(s){var m=Math.floor(s/60),ss=s%60;return m+':'+(ss<10?'0':'')+ss}
+
+// ─── LANGUAGE ─────────────────────────────────────────────────────────────────
+function cycleLang(){
+  var ls=['en','fr','nl'];LANG=ls[(ls.indexOf(LANG)+1)%3];
+  $('lang-btn').textContent='🌐 '+ls[(ls.indexOf(LANG)+1)%3].toUpperCase();
+  applyLang();
+}
+function applyLang(){
+  $('t-logo').textContent=T('title');
+  $('t-sub').textContent=T('sub');
+  $('t-en').textContent=T('exam-mode');$('t-ed').textContent=T('exam-desc');$('t-eb').textContent=T('official');
+  $('t-pn').textContent=T('practice');$('t-pd').textContent=T('practice-desc');$('t-pb').textContent=T('by-domain');
+  $('t-rn').textContent=T('rush-mode');$('t-rd').textContent=T('rush-desc');$('t-rb').textContent=T('speed');
+  $('t-sn').textContent=T('study');$('t-sd').textContent=T('study-desc');$('t-sb').textContent=T('study-mode');
+  $('t-total').textContent='☁️ '+Q.length+' '+T('questions');
+  var best=localStorage.getItem('az900_best');
+  $('t-best').textContent=T('best')+': '+(best||'—');
+  $('t-dtt').textContent=T('select-domain');$('t-bk').textContent=T('back');
+  $('t-qt').textContent=T('quit');$('t-sk').textContent=T('skip');
+  $('t-rtr').textContent=T('retry');$('t-mn').textContent=T('menu');
+  $('t-study-h').textContent=T('study');$('t-sbk').textContent=T('back');
+  $('stab-topics').textContent=T('topics');$('stab-cards').textContent=T('flashcards');$('stab-gloss').textContent=T('glossary');
+  $('t-known').textContent=T('known');$('t-unk').textContent=T('unknown');$('t-shuf').textContent=T('shuffle');
+  $('gloss-search').placeholder=T('search-gloss');
+  $('fc-hint').textContent=T('flip');
+  buildDomList();
+}
+
+// ─── TITLE ────────────────────────────────────────────────────────────────────
+function buildDomList(){
+  var dl=$('dom-list');dl.innerHTML='';
+  var doms=[{d:0,ico:'🌍',nm:T('all-domains'),q:Q.length},{d:1,ico:'☁️',nm:T('domain1'),q:Q.filter(q=>q[0]===1).length},{d:2,ico:'⚙️',nm:T('domain2'),q:Q.filter(q=>q[0]===2).length},{d:3,ico:'📊',nm:T('domain3'),q:Q.filter(q=>q[0]===3).length}];
+  doms.forEach(function(x){
+    var el=document.createElement('div');el.className='dom-item';
+    el.innerHTML='<div class="di-ico">'+x.ico+'</div><div><div class="di-nm">'+x.nm+'</div><div class="di-cnt">'+x.q+' '+T('questions')+'</div></div>';
+    el.onclick=function(){startPractice(x.d)};
+    dl.appendChild(el);
+  });
+}
+function showDomain(){buildDomList();show('domain');}
+
+// ─── GAME MODE ────────────────────────────────────────────────────────────────
+function startExam(){
+  var pool=[...Q].sort(()=>Math.random()-.5).slice(0,40);
+  startGame('exam',0,pool);
+}
+function startPractice(domain){
+  var pool=domain===0?[...Q]:Q.filter(q=>q[0]===domain);
+  pool=[...pool].sort(()=>Math.random()-.5);
+  startGame('practice',domain,pool);
+}
+function startGame(mode,domain,qs){
+  G={mode:mode,domain:domain,qs:qs,idx:0,score:0,ok:0,wr:0,streak:0,wrong:[],sec:mode==='exam'?3900:0,tInt:null,ans:false};
+  if(mode==='exam'){startTimer();}else{$('tmr-w').style.opacity='0';}
+  show('game');loadQ();
+}
+function startTimer(){
+  G.tInt=setInterval(function(){
+    G.sec--;updateTimer();
+    if(G.sec<=0){clearInterval(G.tInt);feedback(T('time-up'),'tm');setTimeout(endGame,1200);}
+  },1000);
+  updateTimer();
+}
+function updateTimer(){
+  var s=G.sec,pct=G.mode==='exam'?s/3900:0;
+  var c=2*Math.PI*16,off=c-(pct*c);
+  $('tc-ar').style.strokeDashoffset=off;
+  $('tmr-txt').textContent=G.mode==='exam'?fmt(s):'—';
+  $('tc-ar').style.stroke=s<300?'var(--rd)':s<600?'var(--am)':'var(--cy)';
+}
+function loadQ(){
+  G.ans=false;
+  var q=G.qs[G.idx];
+  if(!q){endGame();return;}
+  $('q-cnt').textContent='Q '+(G.idx+1)+' / '+G.qs.length;
+  $('prog-f').style.width=(G.idx/G.qs.length*100)+'%';
+  $('st-ok').textContent=G.ok;$('st-wr').textContent=G.wr;$('st-st').textContent=G.streak;
+  $('sc-val').textContent=G.score;
+  $('qnum').textContent=T('q-label')+' '+(G.idx+1);
+  $('qtxt').textContent=q[1];
+  $('dtag-v').textContent=domName(q[0]);
+  var expl=$('expl');expl.className='expl';expl.innerHTML='';
+  var opts=$('opts');opts.innerHTML='';
+  var letters=['A','B','C','D'];
+  q[2].forEach(function(opt,i){
+    var btn=document.createElement('button');btn.className='opt';btn.onclick=function(){answer(i,btn)};
+    btn.innerHTML='<span class="ol">'+letters[i]+'</span>'+opt;
+    opts.appendChild(btn);
+  });
+  $('btn-next').style.display='none';
+  $('btn-skip').style.display='';
+}
+function answer(idx,btn){
+  if(G.ans)return;G.ans=true;
+  var q=G.qs[G.idx],correct=q[3]===idx;
+  var btns=document.querySelectorAll('.opt');
+  btns.forEach(function(b,i){
+    b.disabled=true;
+    if(i===q[3])b.classList.add('correct');
+    else if(i===idx&&!correct)b.classList.add('wrong');
+  });
+  if(correct){
+    G.ok++;G.streak++;G.score+=Math.max(50,100-G.wr*5)+(G.streak>2?G.streak*10:0);
+    feedback(T('correct'),'ok');
+    particles(window.innerWidth/2,window.innerHeight/2,true);
+  }else{
+    G.wr++;G.streak=0;
+    feedback(T('wrong'),'no');
+    G.wrong.push({q:q[1],cor:q[2][q[3]],exp:q[4]});
+  }
+  $('st-ok').textContent=G.ok;$('st-wr').textContent=G.wr;$('st-st').textContent=G.streak;$('sc-val').textContent=G.score;
+  if(G.mode==='practice'){
+    var expl=$('expl');expl.innerHTML='<strong>'+T('correct-ans')+' '+q[2][q[3]]+'</strong>'+q[4];expl.className='expl show';
+  }
+  $('btn-next').style.display='';$('btn-skip').style.display='none';
+}
+function nextQ(){G.idx++;loadQ();}
+function skipQ(){G.wr++;G.streak=0;var q=G.qs[G.idx];G.wrong.push({q:q[1],cor:q[2][q[3]],exp:q[4]});G.idx++;loadQ();}
+function confirmQuit(){if(confirm('Quit this session?')){clearInterval(G.tInt);show('title');}}
+function endGame(){
+  clearInterval(G.tInt);
+  var pct=Math.round(G.ok/G.qs.length*100);
+  var pass=G.mode==='exam'?pct>=70:pct>=60;
+  var stroke=pass?'var(--gn)':'var(--rd)';
+  $('rg-f').style.stroke=stroke;
+  setTimeout(function(){$('rg-f').style.strokeDashoffset=289-(pct/100*289);},50);
+  $('rg-pct').textContent=pct+'%';$('rg-pct').style.color=stroke;
+  $('r-verdict').textContent=pass?T('pass'):T('fail');$('r-verdict').style.color=stroke;
+  $('r-sub').textContent=G.ok+' / '+G.qs.length+(G.mode==='exam'?' · Score: ~'+Math.round(pct*10):'');
+  var s=$('r-stats');s.innerHTML=
+    '<div class="rs"><div class="rs-v">'+G.qs.length+'</div><div class="rs-l">'+T('total-q')+'</div></div>'+
+    '<div class="rs"><div class="rs-v" style="color:var(--gn)">'+G.ok+'</div><div class="rs-l">'+T('correct-lbl')+'</div></div>'+
+    '<div class="rs"><div class="rs-v" style="color:var(--rd)">'+G.wr+'</div><div class="rs-l">'+T('wrong-lbl')+'</div></div>'+
+    '<div class="rs"><div class="rs-v">'+fmt(G.mode==='exam'?3900-G.sec:0)+'</div><div class="rs-l">'+T('time-lbl')+'</div></div>';
+  if(G.wrong.length){
+    var wl=$('wl');wl.style.display='';$('t-wr-h').textContent='⚡ '+T('review-wrong')+' ('+G.wrong.length+')';
+    $('wl-items').innerHTML=G.wrong.map(function(w){
+      return '<div class="wi"><strong>'+w.q+'</strong><span class="corr-ans">✓ '+w.cor+'</span></div>';
+    }).join('');
+  }else{$('wl').style.display='none';}
+  if(G.mode==='exam'){var best=localStorage.getItem('az900_best')||0;if(pct>best){localStorage.setItem('az900_best',pct);}}
+  show('result');
+}
+function restartMode(){show('title');}
+
+// ─── RUSH MODE ────────────────────────────────────────────────────────────────
+function startRush(){
+  R={qs:[...Q].sort(()=>Math.random()-.5),idx:0,score:0,ok:0,wr:0,streak:0,combo:0,locked:false,tInt:null,sec:30};
+  show('rush');rushLoad();
+}
+function rushLoad(){
+  R.locked=false;
+  clearInterval(R.tInt);
+  if(R.idx>=R.qs.length||R.idx>=50){rushEnd();return;}
+  var q=R.qs[R.idx];
+  $('r-cnt').textContent=R.idx+1;$('r-ok').textContent=R.ok;$('r-wr').textContent=R.wr;
+  $('r-st').textContent=R.streak;$('r-sc').textContent=R.score;
+  $('r-prog').style.width=(R.idx/50*100)+'%';
+  $('rush-q').textContent=q[1];
+  // Shuffle options, tracking correct position
+  var shuffled=q[2].map(function(t,i){return{t:t,i:i}}).sort(()=>Math.random()-.5);
+  R.correctZone=shuffled.findIndex(function(x){return x.i===q[3]});
+  for(var z=0;z<4;z++){
+    var el=$('zt'+z);
+    el.textContent=shuffled[z].t;
+    var zone=el.parentElement;
+    zone.className='zone';
+    zone.setAttribute('data-zone',z);
+  }
+  $('r-combo').className='r-combo';
+  R.sec=30;startRushTimer();
+}
+function startRushTimer(){
+  R.tInt=setInterval(function(){
+    R.sec--;$('r-tmr').textContent=R.sec;
+    if(R.sec<=0){clearInterval(R.tInt);rushTimeOut();}
+  },1000);
+}
+function rushPick(zone){
+  if(R.locked)return;R.locked=true;
+  clearInterval(R.tInt);
+  var correct=zone===R.correctZone;
+  // Highlight zones
+  for(var z=0;z<4;z++){
+    var el=document.querySelector('[data-zone="'+z+'"]');
+    if(!el)continue;
+    if(z===R.correctZone)el.className='zone zt-c';
+    else if(z===zone&&!correct)el.className='zone zt-w';
+    else if(z!==R.correctZone)el.className='zone zt-rv';
+  }
+  if(correct){
+    R.ok++;R.streak++;R.combo++;R.score+=50+(R.streak>2?R.streak*8:0);
+    if(R.combo>=3){var c=$('r-combo');c.textContent='🔥 '+R.combo+'x '+T('combo');c.className='r-combo show';setTimeout(function(){c.className='r-combo';},1400);}
+    feedback(T('correct'),'ok');
+  }else{
+    R.wr++;R.streak=0;R.combo=0;
+    feedback(T('wrong'),'no');
+  }
+  $('r-ok').textContent=R.ok;$('r-wr').textContent=R.wr;$('r-st').textContent=R.streak;$('r-sc').textContent=R.score;
+  R.idx++;
+  setTimeout(rushLoad,1100);
+}
+function rushTimeOut(){
+  feedback(T('time-up'),'tm');
+  R.wr++;R.streak=0;R.combo=0;R.idx++;
+  setTimeout(rushLoad,1100);
+}
+function rushEnd(){
+  // Reuse result screen
+  var pct=Math.round(R.ok/(R.ok+R.wr)*100||0);
+  $('rg-f').style.stroke='var(--cy)';
+  setTimeout(function(){$('rg-f').style.strokeDashoffset=289-(pct/100*289);},50);
+  $('rg-pct').textContent=pct+'%';$('rg-pct').style.color='var(--cy)';
+  $('r-verdict').textContent='RUSH COMPLETE';$('r-verdict').style.color='var(--cy)';
+  $('r-sub').textContent=R.ok+' correct · Score: '+R.score;
+  $('r-stats').innerHTML=
+    '<div class="rs"><div class="rs-v">'+R.ok+'</div><div class="rs-l">'+T('correct-lbl')+'</div></div>'+
+    '<div class="rs"><div class="rs-v" style="color:var(--rd)">'+R.wr+'</div><div class="rs-l">'+T('wrong-lbl')+'</div></div>'+
+    '<div class="rs"><div class="rs-v" style="color:var(--am)">'+Math.max(R.streak,0)+'</div><div class="rs-l">'+T('streak')+'</div></div>'+
+    '<div class="rs"><div class="rs-v">'+R.score+'</div><div class="rs-l">'+T('score')+'</div></div>';
+  $('wl').style.display='none';
+  show('result');
+}
+
+// ─── STUDY MODE ───────────────────────────────────────────────────────────────
+function showStudy(){
+  show('study');
+  renderTopics();
+  fcInit();
+  renderGloss();
+}
+function studyTab(name){
+  document.querySelectorAll('.stab').forEach(function(t){
+    t.classList.toggle('active',t.dataset.pane===(name+'-pane'));
+  });
+  document.querySelectorAll('.pane').forEach(function(p){
+    p.classList.toggle('active',p.id===(name+'-pane'));
+  });
+}
+
+// Topics
+function renderTopics(){
+  var acc=$('topic-acc');acc.innerHTML='';
+  TOPICS.forEach(function(tp,i){
+    var item=document.createElement('div');item.className='tacc-item';item.id='tacc-'+tp.id;
+    item.innerHTML='<div class="tacc-hdr" onclick="toggleTopic(this)"><div class="tacc-ico">'+tp.icon+'</div><div class="tacc-ttl">'+tp.title+'</div><div class="tacc-arr">▶</div></div><div class="tacc-body">'+tp.html+'</div>';
+    acc.appendChild(item);
+  });
+}
+function toggleTopic(hdr){
+  var item=hdr.parentElement;
+  var wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.tacc-item').forEach(function(x){x.classList.remove('open');});
+  if(!wasOpen)item.classList.add('open');
+}
+
+// Flashcards
+function fcInit(){
+  FC.data=FC.unknownOnly?[...CARDS].filter(function(_,i){return !FC.known.has(i)}):[...CARDS];
+  FC.idx=Math.min(FC.idx,FC.data.length-1);
+  if(FC.data.length===0){FC.data=[{f:'All cards marked as known!',b:'Reset or switch to All Cards to continue studying.'}];}
+  fcRender();
+}
+function fcRender(){
+  FC.flipped=false;
+  var inner=$('fc-inner');inner.classList.remove('flipped');
+  var d=FC.data[FC.idx];
+  $('fc-q').textContent=d?d.f:'';
+  $('fc-a').textContent=d?d.b:'';
+  $('fc-ctr').textContent=(FC.idx+1)+' / '+FC.data.length;
+  $('fc-pos').textContent=(FC.idx+1)+' / '+FC.data.length;
+  $('fc-prog-f').style.width=((FC.idx+1)/FC.data.length*100)+'%';
+  $('fc-known').textContent=FC.known.size+' '+T('known').replace(' ✓','');
+  $('fc-unk').textContent=(CARDS.length-FC.known.size)+' '+T('unknown').replace(' ✗','');
+  var btn=$('fc-filter-btn');btn.textContent=FC.unknownOnly?T('unknown-only'):T('all-cards');
+}
+function fcFlip(){
+  FC.flipped=!FC.flipped;
+  $('fc-inner').classList.toggle('flipped',FC.flipped);
+}
+function fcNext(){FC.idx=(FC.idx+1)%FC.data.length;fcRender();}
+function fcPrev(){FC.idx=(FC.idx-1+FC.data.length)%FC.data.length;fcRender();}
+function fcMark(known){
+  var realIdx=CARDS.indexOf(FC.data[FC.idx]);
+  if(realIdx>=0){if(known)FC.known.add(realIdx);else FC.known.delete(realIdx);}
+  fcNext();
+}
+function fcShuffle(){
+  FC.data=[...FC.data].sort(()=>Math.random()-.5);FC.idx=0;fcRender();
+}
+function fcToggleFilter(){
+  FC.unknownOnly=!FC.unknownOnly;fcInit();
+}
+
+// Glossary
+function renderGloss(){
+  var q=($('gloss-search').value||'').toLowerCase();
+  var items=GLOSS.filter(function(g){
+    var matchAlpha=!GLOSS_FILTER||g.t.toUpperCase().startsWith(GLOSS_FILTER);
+    var matchQ=!q||g.t.toLowerCase().includes(q)||g.d.toLowerCase().includes(q);
+    return matchAlpha&&matchQ;
+  }).sort(function(a,b){return a.t.localeCompare(b.t);});
+  $('gloss-list').innerHTML=items.map(function(g){
+    return '<div class="gi"><div class="gi-top"><span class="gi-term">'+g.t+'</span><span class="gi-cat">'+g.c+'</span></div><div class="gi-def">'+g.d+'</div></div>';
+  }).join('');
+  // Build alpha filter
+  var letters=new Set(GLOSS.map(function(g){return g.t[0].toUpperCase();}));
+  var alpha=$('gloss-alpha');
+  if(!alpha.children.length){
+    var allBtn=document.createElement('button');allBtn.className='galpha active';allBtn.textContent=T('all');
+    allBtn.onclick=function(){GLOSS_FILTER='';document.querySelectorAll('.galpha').forEach(function(b){b.classList.remove('active');});allBtn.classList.add('active');renderGloss();};
+    alpha.appendChild(allBtn);
+    [...letters].sort().forEach(function(l){
+      var btn=document.createElement('button');btn.className='galpha';btn.textContent=l;
+      btn.onclick=function(){GLOSS_FILTER=l;document.querySelectorAll('.galpha').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');renderGloss();};
+      alpha.appendChild(btn);
+    });
+  }
+}
+
+// ─── KEYBOARD ─────────────────────────────────────────────────────────────────
+document.addEventListener('keydown',function(e){
+  // Game mode: 1-4 keys
+  if(!$('s-game').classList.contains('off')&&!G.ans){
+    var map={'1':0,'2':1,'3':2,'4':3};
+    if(map[e.key]!==undefined){var btns=document.querySelectorAll('.opt');if(btns[map[e.key]])answer(map[e.key],btns[map[e.key]]);}
+    if(e.key==='ArrowRight'&&$('btn-next').style.display!=='none')nextQ();
+  }
+  // Rush mode: arrow keys
+  if(!$('s-rush').classList.contains('off')&&!R.locked){
+    var rmap={ArrowUp:0,ArrowLeft:1,ArrowRight:2,ArrowDown:3};
+    if(rmap[e.key]!==undefined){e.preventDefault();rushPick(rmap[e.key]);}
+  }
+  // Flashcard: space=flip, arrows=navigate, k=know, x=unknown
+  if(!$('s-study').classList.contains('off')&&document.querySelector('#cards-pane.active')){
+    if(e.key===' '){e.preventDefault();fcFlip();}
+    if(e.key==='ArrowRight')fcNext();if(e.key==='ArrowLeft')fcPrev();
+    if(e.key.toLowerCase()==='k')fcMark(true);if(e.key.toLowerCase()==='x')fcMark(false);
+  }
+});
+
+// ─── CSS PARTICLE ─────────────────────────────────────────────────────────────
+var ptCSS=document.createElement('style');
+ptCSS.textContent='@keyframes ptf{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}';
+document.head.appendChild(ptCSS);
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+applyLang();
+$('t-total').textContent='☁️ '+Q.length+' '+T('questions');
+
+</script></body></html>
